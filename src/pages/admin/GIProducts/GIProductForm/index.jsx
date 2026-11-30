@@ -5,6 +5,7 @@ import { getGiProducts, createGiProduct, updateGiProduct } from '../../../../api
 import { ROUTES } from '../../../../constants/routes'
 import { GI_CATEGORIES } from '../../../../constants/giCategories'
 import Button from '../../../../components/Button'
+import ExtraImagesField from './ExtraImagesField'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -22,6 +23,8 @@ export default function GIProductForm() {
   const [featured, setFeatured] = useState(false)
   const [imageFile, setImageFile] = useState(null)
   const [existingImage, setExistingImage] = useState('')
+  const [keptImages, setKeptImages] = useState([])
+  const [extraImageFiles, setExtraImageFiles] = useState([])
   const [videoFile, setVideoFile] = useState(null)
   const [existingVideo, setExistingVideo] = useState('')
 
@@ -47,6 +50,7 @@ export default function GIProductForm() {
         setSummaryKn(product.summary?.kn || '')
         setFeatured(Boolean(product.featured))
         setExistingImage(product.image || '')
+        setKeptImages(product.images || [])
         setExistingVideo(product.video || '')
       })
       .catch((err) => {
@@ -65,7 +69,18 @@ export default function GIProductForm() {
     setError('')
     setIsSubmitting(true)
     try {
-      const payload = { nameEn, nameKn, category, summaryEn, summaryKn, featured, imageFile, videoFile }
+      const payload = {
+        nameEn,
+        nameKn,
+        category,
+        summaryEn,
+        summaryKn,
+        featured,
+        imageFile,
+        videoFile,
+        extraImageFiles,
+        keepImages: isEditMode ? keptImages : undefined,
+      }
       if (isEditMode) {
         await updateGiProduct(id, payload)
       } else {
@@ -184,7 +199,7 @@ export default function GIProductForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Image
+          Main image (shown on the card)
           {existingImage && !imageFile && (
             <img src={existingImage} alt="" className="mb-2 h-20 w-20 rounded-lg object-cover" />
           )}
@@ -196,6 +211,13 @@ export default function GIProductForm() {
             className="text-sm"
           />
         </label>
+
+        <ExtraImagesField
+          existing={keptImages}
+          onExistingChange={setKeptImages}
+          files={extraImageFiles}
+          onFilesChange={setExtraImageFiles}
+        />
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
           Craft video (optional — shown in the Artisanal Stories section)

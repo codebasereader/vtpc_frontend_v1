@@ -133,7 +133,7 @@ export default function GeographicalIndications() {
               </a>
             )}
             <a
-              href="#gi-coffee-hub"
+              href="#gi-treasures"
               className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,55,68,0.35)] transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-[0_14px_30px_rgba(200,55,68,0.45)]"
             >
               {t.hero.cta[language]}

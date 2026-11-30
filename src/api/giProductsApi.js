@@ -13,6 +13,8 @@ function buildGiProductFormData({
   featured,
   imageFile,
   videoFile,
+  extraImageFiles = [],
+  keepImages,
 }) {
   const formData = new FormData()
   formData.append('name[en]', nameEn)
@@ -23,6 +25,9 @@ function buildGiProductFormData({
   formData.append('featured', featured ? 'true' : 'false')
   if (imageFile) formData.append('image', imageFile)
   if (videoFile) formData.append('video', videoFile)
+  extraImageFiles.forEach((file) => formData.append('images', file))
+  // Existing extra photos to keep (edit only); any not listed are removed by the server.
+  if (keepImages) formData.append('keepImages', JSON.stringify(keepImages))
   return formData
 }
 
