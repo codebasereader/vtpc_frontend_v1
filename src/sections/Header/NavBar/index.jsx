@@ -28,7 +28,7 @@ export default function NavBar({ isMobileMenuOpen, onToggleMobileMenu }) {
 
   return (
     <div className="flex items-center justify-between gap-2 bg-brand-primary px-4 md:gap-4 md:px-8">
-      <div className="hidden items-center md:mr-auto md:flex md:gap-1 lg:gap-1">
+      <div className="hidden min-w-0 items-center md:mr-auto md:flex md:flex-wrap md:gap-1 lg:gap-1">
         {NAV_ITEMS.map((item) =>
           item.href ? (
             <a
@@ -49,6 +49,9 @@ export default function NavBar({ isMobileMenuOpen, onToggleMobileMenu }) {
         <RtiDropdown />
         <NavLink to={ROUTES.DOWNLOADS} className={navLinkClass}>
           {common.nav.downloads[language]}
+        </NavLink>
+        <NavLink to={ROUTES.GALLERY} className={navLinkClass}>
+          {common.nav.gallery[language]}
         </NavLink>
         {/* Opens the Kala Loka introduction page, which links on to the separate Kala Loka site. */}
         <Link

@@ -136,6 +136,15 @@ export default function MobileNavPanel({ isOpen, onNavigate }) {
           >
             {common.nav.downloads[language]}
           </NavLink>
+          <NavLink
+            to={ROUTES.GALLERY}
+            onClick={onNavigate}
+            className={({ isActive }) =>
+              `rounded-md px-2 py-2.5 text-base font-medium ${isActive ? "font-semibold text-brand-navy" : "text-brand-dark"}`
+            }
+          >
+            {common.nav.gallery[language]}
+          </NavLink>
         </nav>
       </aside>
     </div>

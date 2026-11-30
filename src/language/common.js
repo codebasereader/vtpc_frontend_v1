@@ -13,6 +13,7 @@ export const common = {
     },
     downloads: { en: "Downloads", kn: "ಡೌನ್‌ಲೋಡ್‌ಗಳು" },
     events: { en: "Events", kn: "ಕಾರ್ಯಕ್ರಮಗಳು" },
+    gallery: { en: "Gallery", kn: "ಗ್ಯಾಲರಿ" },
     contact: { en: "Contact Us", kn: "ಸಂಪರ್ಕಿಸಿ" },
     rti: { en: "RTI", kn: "ಮಾಹಿತಿ ಹಕ್ಕು" },
     dgcis: { en: "DGCIS", kn: "DGCIS" },

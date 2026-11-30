@@ -10,6 +10,7 @@ import KeyDriversGrowth from '../../../sections/KeyDriversGrowth'
 import DistrictExplorer from '../../../sections/DistrictExplorer'
 import EventsTeaser from '../../../sections/EventsTeaser'
 import SocialMedia from '../../../sections/SocialMedia'
+import GalleryHighlight from '../../../sections/GalleryHighlight'
 
 export default function Home() {
   const language = useSelector(selectLanguage)
@@ -28,6 +29,7 @@ export default function Home() {
         <FormsMarquee />
         <Hero title={home.hero.title[language]} subtitle={home.hero.subtitle[language]} />
       </div>
+      <GalleryHighlight />
       <ExportersGuide />
       <ExploreTradeProspects />
       <KeyDriversGrowth />

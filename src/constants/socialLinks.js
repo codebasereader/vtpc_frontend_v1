@@ -18,7 +18,7 @@ export const SOCIAL_LINKS = [
     key: 'facebook',
     name: 'Facebook',
     handle: 'VTPC Karnataka',
-    href: 'https://www.facebook.com/share/1FryKiNt5a/',
+    href: 'https://www.facebook.com/people/Vtpc-Karnataka/100008827714713/',
     icon: '/assets/images/social/facebook.png',
   },
 ]

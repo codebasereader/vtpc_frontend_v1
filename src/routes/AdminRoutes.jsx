@@ -50,6 +50,8 @@ const PagesList = lazy(() => import('../pages/admin/Pages/PagesList'))
 const PageForm = lazy(() => import('../pages/admin/Pages/PageForm'))
 const VisitorAnalytics = lazy(() => import('../pages/admin/VisitorAnalytics'))
 const MarketData = lazy(() => import('../pages/admin/MarketData'))
+const GalleryList = lazy(() => import('../pages/admin/Gallery/GalleryList'))
+const AlbumForm = lazy(() => import('../pages/admin/Gallery/AlbumForm'))
 
 const BUILT_SECTIONS = [
   'leaders',
@@ -75,6 +77,7 @@ const BUILT_SECTIONS = [
   'pages',
   'visitorAnalytics',
   'marketData',
+  'gallery',
 ]
 const COMING_SOON_SECTIONS = ADMIN_SECTIONS.filter((section) => !BUILT_SECTIONS.includes(section.key))
 
@@ -86,6 +89,30 @@ export default function AdminRoutes() {
           <Route path="login" element={<Login />} />
         </Route>
         <Route element={<AdminLayout />}>
+          <Route
+            path="gallery"
+            element={
+              <ProtectedRoute>
+                <GalleryList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="gallery/new"
+            element={
+              <ProtectedRoute>
+                <AlbumForm />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="gallery/:id/edit"
+            element={
+              <ProtectedRoute>
+                <AlbumForm />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="dashboard"
             element={

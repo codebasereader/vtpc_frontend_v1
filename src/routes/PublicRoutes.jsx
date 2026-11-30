@@ -11,6 +11,8 @@ import FormPage from '../pages/public/FormPage'
 import NotFound from '../pages/public/NotFound'
 import KalalokaUnavailable from '../pages/public/KalalokaUnavailable'
 import KalalokaIntro from '../pages/public/KalalokaIntro'
+import Gallery from '../pages/public/Gallery'
+import GalleryAlbum from '../pages/public/GalleryAlbum'
 import { ROUTES } from '../constants/routes'
 
 // Lazy-loaded — pulls in leaflet + recharts, which only this page needs.
@@ -26,6 +28,8 @@ export default function PublicRoutes() {
         <Route path={ROUTES.ABOUT_US} element={<AboutUs />} />
         <Route path={ROUTES.GEOGRAPHICAL_INDICATIONS} element={<GeographicalIndications />} />
         <Route path={ROUTES.DOWNLOADS} element={<Downloads />} />
+        <Route path={ROUTES.GALLERY} element={<Gallery />} />
+        <Route path={ROUTES.GALLERY_ALBUM} element={<GalleryAlbum />} />
         <Route
           path={ROUTES.EXPORTER_CORNER}
           element={

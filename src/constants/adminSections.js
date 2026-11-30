@@ -21,6 +21,7 @@ import {
   KeyRound,
   ScrollText,
   ChartColumn,
+  Images,
 } from 'lucide-react'
 import { ROUTES } from './routes'
 
@@ -84,6 +85,7 @@ export const ADMIN_NAV_GROUPS = [
         icon: FolderTree,
       },
       { key: 'downloads', title: 'Downloads', path: ROUTES.ADMIN_DOWNLOADS, icon: FileDown },
+      { key: 'gallery', title: 'Gallery', path: ROUTES.ADMIN_GALLERY, icon: Images },
       { key: 'pages', title: 'Pages', path: ROUTES.ADMIN_PAGES, icon: FileText },
     ],
   },
