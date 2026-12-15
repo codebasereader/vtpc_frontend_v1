@@ -5,6 +5,7 @@ import { getLeaders, deleteLeader } from '../../../../api/leadersApi'
 import { ROUTES } from '../../../../constants/routes'
 import { getBilingualText } from '../../../../lib/bilingual'
 import RecordDrawer from '../../../../components/RecordDrawer'
+import { useAccess } from '../../../../lib/access'
 
 function initialsFor(nameEn) {
   return nameEn
@@ -16,6 +17,7 @@ function initialsFor(nameEn) {
 }
 
 export default function LeadersList() {
+  const { can } = useAccess()
   const [leaders, setLeaders] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -60,13 +62,15 @@ export default function LeadersList() {
           <h1 className="text-2xl font-bold text-brand-dark">Leaders</h1>
           {/* <p className="mt-1 text-gray-600">The CM/Dy. CM/Minister carousel shown on the homepage.</p> */}
         </div>
-        <Link
+        {can('leaders', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_LEADERS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Leader
         </Link>
+)}
       </div>
 
       {error && (
@@ -145,14 +149,17 @@ export default function LeadersList() {
                     >
                       <Eye size={16} />
                     </button>
-                    <Link
+                    {can('leaders', 'edit') && (
+<Link
                       to={`${ROUTES.ADMIN_LEADERS}/${leader.id}/edit`}
                       aria-label={`Edit ${nameEn}`}
                       className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                     >
                       <Pencil size={16} />
                     </Link>
-                    <button
+)}
+                    {can('leaders', 'delete') && (
+<button
                       type="button"
                       onClick={() => setPendingDeleteId(leader.id)}
                       aria-label={`Delete ${nameEn}`}
@@ -160,6 +167,7 @@ export default function LeadersList() {
                     >
                       <Trash2 size={16} />
                     </button>
+)}
                   </div>
                 )}
               </li>

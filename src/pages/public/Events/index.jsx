@@ -9,7 +9,7 @@ import { selectLanguage } from '../../../redux/slices/localeSlice'
 import { events as t } from '../../../language/events'
 import { getBilingualText } from '../../../lib/bilingual'
 import { safeUrl } from '../../../lib/safeUrl'
-import { describeEventDate, getEventStatus, matchesDateRange } from '../../../lib/eventDates'
+import { compareEventsTbaLast, describeEventDate, getEventStatus, matchesDateRange } from '../../../lib/eventDates'
 
 const fieldClass =
   'w-full rounded-lg border border-brand-divider bg-white py-2.5 pr-3 pl-9 text-sm text-brand-dark outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -101,7 +101,7 @@ export default function Events() {
         const title = getBilingualText(e.title, language) || getBilingualText(e.title, 'en')
         return title.toLowerCase().includes(query)
       })
-      .sort((a, b) => new Date(a.startDate || `${a.tbaYear}-01-01`) - new Date(b.startDate || `${b.tbaYear}-01-01`))
+      .sort(compareEventsTbaLast)
   }, [typedEvents, city, status, startDate, endDate, search, language])
 
   const hasActiveFilters = Boolean(city || status !== 'all' || startDate || endDate || search)

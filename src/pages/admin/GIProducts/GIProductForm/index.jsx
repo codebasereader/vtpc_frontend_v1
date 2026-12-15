@@ -6,6 +6,7 @@ import { ROUTES } from '../../../../constants/routes'
 import { GI_CATEGORIES } from '../../../../constants/giCategories'
 import Button from '../../../../components/Button'
 import ExtraImagesField from './ExtraImagesField'
+import FileInput from '../../../../components/FileInput'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -118,7 +119,7 @@ export default function GIProductForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name (English)
+          <span>Name (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={nameEn}
@@ -130,7 +131,7 @@ export default function GIProductForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name (Kannada)
+          <span>Name (Kannada)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={nameKn}
@@ -142,7 +143,7 @@ export default function GIProductForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Category
+          <span>Category<span className="text-red-600" aria-hidden="true"> *</span></span>
           <select value={category} onChange={(e) => setCategory(e.target.value)} required className={inputClass}>
             {GI_CATEGORIES.map((option) => (
               <option key={option.id} value={option.en}>
@@ -175,7 +176,7 @@ export default function GIProductForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Description (English)
+          <span>Description (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <textarea
             value={summaryEn}
             onChange={(e) => setSummaryEn(e.target.value)}
@@ -187,7 +188,7 @@ export default function GIProductForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Description (Kannada)
+          <span>Description (Kannada)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <textarea
             value={summaryKn}
             onChange={(e) => setSummaryKn(e.target.value)}
@@ -199,16 +200,14 @@ export default function GIProductForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Main image (shown on the card)
+          <span>Main image (shown on the card){!isEditMode && <span className="text-red-600" aria-hidden="true"> *</span>}</span>
           {existingImage && !imageFile && (
             <img src={existingImage} alt="" className="mb-2 h-20 w-20 rounded-lg object-cover" />
           )}
-          <input
-            type="file"
+          <FileInput
             accept="image/*"
             onChange={(e) => setImageFile(e.target.files?.[0] || null)}
             required={!isEditMode}
-            className="text-sm"
           />
         </label>
 
@@ -224,7 +223,7 @@ export default function GIProductForm() {
           {existingVideo && !videoFile && (
             <video src={existingVideo} controls className="mb-2 h-32 w-full rounded-lg object-cover" />
           )}
-          <input type="file" accept="video/*" onChange={(e) => setVideoFile(e.target.files?.[0] || null)} className="text-sm" />
+          <FileInput accept="video/*" onChange={(e) => setVideoFile(e.target.files?.[0] || null)} />
         </label>
 
         <div className="mt-2 flex gap-3">

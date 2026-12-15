@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useParams, Link } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowUp,
@@ -81,6 +81,10 @@ export default function FormBuilder() {
   const { id } = useParams()
   const isEditMode = Boolean(id)
   const navigate = useNavigate()
+  // /admin/forms/new?clone=<id> starts a new form from a copy of an existing one.
+  const [searchParams] = useSearchParams()
+  const cloneId = isEditMode ? '' : searchParams.get('clone') || ''
+  const [clonedFrom, setClonedFrom] = useState('')
 
   const [title, setTitle] = useState({ en: '', kn: '' })
   const [description, setDescription] = useState({ en: '', kn: '' })
@@ -89,7 +93,7 @@ export default function FormBuilder() {
   const [isActive, setIsActive] = useState(true)
   const [questions, setQuestions] = useState([])
 
-  const [isLoading, setIsLoading] = useState(isEditMode)
+  const [isLoading, setIsLoading] = useState(isEditMode || Boolean(cloneId))
   const [isSaving, setIsSaving] = useState(false)
   // Shown after the first failed save, then kept in step with the edits.
   const [hasTriedSave, setHasTriedSave] = useState(false)
@@ -121,6 +125,34 @@ export default function FormBuilder() {
     }
   }, [id, isEditMode])
 
+  useEffect(() => {
+    if (!cloneId) return
+    let isMounted = true
+    getAdminForm(cloneId)
+      .then((form) => {
+        if (!isMounted) return
+        const copied = bilingual(form.title)
+        const withCopy = (text) => (text ? `${text} (Copy)` : text)
+        setTitle({ en: withCopy(copied.en), kn: withCopy(copied.kn) })
+        setDescription(bilingual(form.description))
+        // Starts from the original's link name; it follows the heading until edited by hand.
+        setSlug(slugify(`${form.slug || copied.en}-copy`))
+        // A copy stays off until it has been edited and switched on.
+        setIsActive(false)
+        setQuestions((form.questions || []).map(toEditableQuestion))
+        setClonedFrom(copied.en || form.slug || '')
+      })
+      .catch((err) => {
+        if (isMounted) setError(err.message || 'Failed to load the form to clone.')
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false)
+      })
+    return () => {
+      isMounted = false
+    }
+  }, [cloneId])
+
   // Bring a freshly added / duplicated question into view.
   useEffect(() => {
     if (!scrollToId) return
@@ -130,7 +162,7 @@ export default function FormBuilder() {
 
   function handleTitleChange(value) {
     setTitle((prev) => ({ ...prev, en: value }))
-    if (!isEditMode && !slugTouched) setSlug(slugify(value))
+    if (!isEditMode && !slugTouched) setSlug(slugify(value.replace(/\s*\(copy\)\s*$/i, '')))
   }
 
   function updateQuestion(questionId, patch) {
@@ -227,7 +259,7 @@ export default function FormBuilder() {
       </Link>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-brand-dark">{isEditMode ? 'Edit Form' : 'Create Form'}</h1>
+        <h1 className="text-2xl font-bold text-brand-dark">{isEditMode ? 'Edit Form' : clonedFrom ? 'Clone Form' : 'Create Form'}</h1>
         <button
           type="button"
           onClick={() => setShowPreview(true)}
@@ -237,6 +269,13 @@ export default function FormBuilder() {
           Preview
         </button>
       </div>
+
+      {clonedFrom && (
+        <p className="mt-4 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-3 text-sm text-blue-900">
+          Cloned from <strong>{clonedFrom}</strong>. Change only what needs to be different, then save. The copy is
+          saved as <strong>inactive</strong> with its own link name — switch it on when it is ready.
+        </p>
+      )}
 
       {(error || problems.length > 0) && (
         <div role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -265,7 +304,7 @@ export default function FormBuilder() {
               type="text"
               value={title.en}
               onChange={(e) => handleTitleChange(e.target.value)}
-              placeholder="e.g. Export Management Training Programme — Mangaluru"
+              placeholder="e.g. Export Management Training Programme — Mangalore"
               className={inputClass}
             />
             <span className="text-xs font-normal text-gray-500">

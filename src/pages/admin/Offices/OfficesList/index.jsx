@@ -4,8 +4,11 @@ import { Plus, Pencil, Eye, Trash2, Check, X, Building } from 'lucide-react'
 import { getOffices, deleteOffice } from '../../../../api/officesApi'
 import { ROUTES } from '../../../../constants/routes'
 import RecordDrawer from '../../../../components/RecordDrawer'
+import { parseEmails } from '../../../../lib/emails'
+import { useAccess } from '../../../../lib/access'
 
 export default function OfficesList() {
+  const { can } = useAccess()
   const [offices, setOffices] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -52,13 +55,15 @@ export default function OfficesList() {
             Regional offices shown on the About Us "Where to Find Us" section.
           </p>
         </div>
-        <Link
+        {can('offices', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_OFFICES}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Office
         </Link>
+)}
       </div>
 
       {error && (
@@ -92,7 +97,7 @@ export default function OfficesList() {
                 </p>
                 <p className="truncate text-sm text-gray-600">{office.address?.en}</p>
                 <p className="text-sm text-gray-500">
-                  {[office.phone, office.email].filter(Boolean).join(' · ')}
+                  {[office.phone, ...parseEmails(office.email)].filter(Boolean).join(' · ')}
                 </p>
               </div>
 
@@ -128,14 +133,17 @@ export default function OfficesList() {
                   >
                     <Eye size={16} />
                   </button>
-                  <Link
+                  {can('offices', 'edit') && (
+<Link
                     to={`${ROUTES.ADMIN_OFFICES}/${office.id}/edit`}
                     aria-label={`Edit ${office.name}`}
                     className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                   >
                     <Pencil size={16} />
                   </Link>
-                  <button
+)}
+                  {can('offices', 'delete') && (
+<button
                     type="button"
                     onClick={() => setPendingDeleteId(office.id)}
                     aria-label={`Delete ${office.name}`}
@@ -143,6 +151,7 @@ export default function OfficesList() {
                   >
                     <Trash2 size={16} />
                   </button>
+)}
                 </div>
               )}
             </li>

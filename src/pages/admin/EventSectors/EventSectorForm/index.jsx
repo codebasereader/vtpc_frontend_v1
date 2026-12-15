@@ -91,7 +91,7 @@ export default function EventSectorForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name (English)
+          <span>Name (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={nameEn}

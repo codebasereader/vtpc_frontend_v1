@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import { ROUTES } from "../../../constants/routes";
 import { selectLanguage } from "../../../redux/slices/localeSlice";
 import { common } from "../../../language/common";
+import useRtiMenu from "../useRtiMenu";
 
 
 // Ordered: Home, About Us, Events, Exporter Corner, Geographical
@@ -17,28 +18,9 @@ const NAV_ITEMS = [
   { key: "geographicalIndications", to: ROUTES.GEOGRAPHICAL_INDICATIONS },
 ];
 
-const RTI_LINKS = [
-  {
-    key: "login",
-    href: "https://rtionline.karnataka.gov.in/index.php?lan=M",
-    external: true,
-  },
-  {
-    key: "manual",
-    href: "https://ceg.karnataka.gov.in/assets/front/pdf/rti%20manual/RTI%20Manual%20English.pdf",
-    external: true,
-  },
-  {
-    key: "online",
-    href: "https://rtionline.karnataka.gov.in/index.php?lan=E",
-    external: true,
-  },
-  { key: "section4_1A", href: ROUTES.DOWNLOADS, external: false },
-  { key: "section4_1B", href: ROUTES.DOWNLOADS, external: false },
-];
-
 export default function MobileNavPanel({ isOpen, onNavigate }) {
   const language = useSelector(selectLanguage);
+  const rtiItems = useRtiMenu();
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -104,25 +86,25 @@ export default function MobileNavPanel({ isOpen, onNavigate }) {
           <p className="mt-2 px-2 text-sm font-semibold tracking-wide text-gray-400">
             {common.nav.rti[language]}
           </p>
-          {RTI_LINKS.map((link) =>
+          {rtiItems.map((link) =>
             link.external ? (
               <a
-                key={link.key}
+                key={link.id}
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-md px-2 py-2 pl-4 text-base text-brand-dark"
               >
-                {common.rti[link.key][language]}
+                {link.label}
               </a>
             ) : (
               <Link
-                key={link.key}
+                key={link.id}
                 to={link.href}
                 onClick={onNavigate}
                 className="rounded-md px-2 py-2 pl-4 text-base text-brand-dark"
               >
-                {common.rti[link.key][language]}
+                {link.label}
               </Link>
             ),
           )}

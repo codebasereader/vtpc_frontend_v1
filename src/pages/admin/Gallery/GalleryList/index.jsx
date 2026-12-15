@@ -4,8 +4,10 @@ import { Plus, Pencil, Trash2, ImageOff, Home } from 'lucide-react'
 import { getAdminAlbums, deleteAlbum } from '../../../../api/galleryApi'
 import { ROUTES } from '../../../../constants/routes'
 import ConfirmDialog from '../../../../components/ConfirmDialog'
+import { useAccess } from '../../../../lib/access'
 
 export default function GalleryList() {
+  const { can } = useAccess()
   const [albums, setAlbums] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -51,13 +53,15 @@ export default function GalleryList() {
             Photos and videos of events, one album per event. Only published albums appear on the website.
           </p>
         </div>
-        <Link
+        {can('gallery', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_GALLERY}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Album
         </Link>
+)}
       </div>
 
       {error && (
@@ -101,14 +105,17 @@ export default function GalleryList() {
               </div>
             </div>
             <div className="flex items-center gap-1">
-              <Link
+              {can('gallery', 'edit') && (
+<Link
                 to={`${ROUTES.ADMIN_GALLERY}/${album.id}/edit`}
                 aria-label={`Edit ${album.title.en}`}
                 className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
               >
                 <Pencil size={16} />
               </Link>
-              <button
+)}
+              {can('gallery', 'delete') && (
+<button
                 type="button"
                 onClick={() => setPendingDelete(album)}
                 aria-label={`Delete ${album.title.en}`}
@@ -116,6 +123,7 @@ export default function GalleryList() {
               >
                 <Trash2 size={16} />
               </button>
+)}
             </div>
           </li>
         ))}

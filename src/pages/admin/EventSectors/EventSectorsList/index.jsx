@@ -7,8 +7,10 @@ import { getBilingualText } from '../../../../lib/bilingual'
 import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import { filterBySearch } from '../../../../lib/search'
+import { useAccess } from '../../../../lib/access'
 
 export default function EventSectorsList() {
+  const { can } = useAccess()
   const [sectors, setSectors] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -58,13 +60,15 @@ export default function EventSectorsList() {
             Master list of sector tags — used by the Events form and the public filters.
           </p>
         </div>
-        <Link
+        {can('eventSectors', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_EVENT_SECTORS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Sector
         </Link>
+)}
       </div>
 
       {error && (
@@ -139,14 +143,17 @@ export default function EventSectorsList() {
                     >
                       <Eye size={16} />
                     </button>
-                    <Link
+                    {can('eventSectors', 'edit') && (
+<Link
                       to={`${ROUTES.ADMIN_EVENT_SECTORS}/${sector.id}/edit`}
                       aria-label={`Edit ${nameEn}`}
                       className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                     >
                       <Pencil size={16} />
                     </Link>
-                    <button
+)}
+                    {can('eventSectors', 'delete') && (
+<button
                       type="button"
                       onClick={() => setPendingDeleteId(sector.id)}
                       aria-label={`Delete ${nameEn}`}
@@ -154,6 +161,7 @@ export default function EventSectorsList() {
                     >
                       <Trash2 size={16} />
                     </button>
+)}
                   </div>
                 )}
               </li>

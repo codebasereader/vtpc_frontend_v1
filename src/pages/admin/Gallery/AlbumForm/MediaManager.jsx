@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Star, Trash2 } from 'lucide-react'
 import { addAlbumMedia, updateAlbumMedia, reorderAlbumMedia, deleteAlbumMedia } from '../../../../api/galleryApi'
 import ConfirmDialog from '../../../../components/ConfirmDialog'
+import FileInput from '../../../../components/FileInput'
 
 const iconButton = 'rounded-md p-1.5 text-gray-500 hover:bg-brand-page hover:text-brand-navy disabled:opacity-30'
 
@@ -62,14 +63,14 @@ export default function MediaManager({ album, onChange }) {
         Select several files at once. Photos (JPG, PNG, WebP) and videos (MP4, WebM) up to 80 MB each. Changes here are
         saved immediately; captions save when you leave the box.
       </p>
-      <input
-        type="file"
+      <FileInput
+        showSelection={false}
         multiple
         accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
         onChange={handleFiles}
         disabled={isBusy}
         aria-label="Add photos and videos"
-        className="mt-3 text-sm"
+        className="mt-3"
       />
       {progress && (
         <p role="status" className="mt-2 text-sm text-brand-navy">

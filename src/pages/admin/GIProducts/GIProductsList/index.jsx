@@ -7,8 +7,10 @@ import { GI_CATEGORIES } from '../../../../constants/giCategories'
 import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import { matchesSearch } from '../../../../lib/search'
+import { useAccess } from '../../../../lib/access'
 
 export default function GIProductsList() {
+  const { can } = useAccess()
   const [products, setProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -85,13 +87,15 @@ export default function GIProductsList() {
             Geographical Indication products shown under Karnataka GI Treasures, grouped by category.
           </p>
         </div>
-        <Link
+        {can('giProducts', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_GI_PRODUCTS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add GI Product
         </Link>
+)}
       </div>
 
       {error && (
@@ -241,14 +245,17 @@ export default function GIProductsList() {
                         >
                           <Eye size={16} />
                         </button>
-                        <Link
+                        {can('giProducts', 'edit') && (
+<Link
                           to={`${ROUTES.ADMIN_GI_PRODUCTS}/${product.id}/edit`}
                           aria-label={`Edit ${product.name?.en}`}
                           className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                         >
                           <Pencil size={16} />
                         </Link>
-                        <button
+)}
+                        {can('giProducts', 'delete') && (
+<button
                           type="button"
                           onClick={() => setPendingDeleteId(product.id)}
                           aria-label={`Delete ${product.name?.en}`}
@@ -256,6 +263,7 @@ export default function GIProductsList() {
                         >
                           <Trash2 size={16} />
                         </button>
+)}
                       </div>
                     )}
                   </td>

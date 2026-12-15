@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { getStaff, createStaff, updateStaff } from '../../../../api/staffApi'
 import { ROUTES } from '../../../../constants/routes'
 import Button from '../../../../components/Button'
+import FileInput from '../../../../components/FileInput'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -99,7 +100,7 @@ export default function OrgChartForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name
+          <span>Name<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={name}
@@ -111,7 +112,7 @@ export default function OrgChartForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Role / designation
+          <span>Role / designation<span className="text-red-600" aria-hidden="true"> *</span></span>
           <textarea
             value={role}
             onChange={(e) => setRole(e.target.value)}
@@ -147,7 +148,7 @@ export default function OrgChartForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Order
+          <span>Order<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="number"
             value={order}
@@ -166,12 +167,7 @@ export default function OrgChartForm() {
           {existingPhoto && !photoFile && (
             <img src={existingPhoto} alt="" className="mb-2 h-16 w-16 rounded-full object-cover" />
           )}
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => setPhotoFile(e.target.files?.[0] || null)}
-            className="text-sm"
-          />
+          <FileInput accept="image/*" onChange={(e) => setPhotoFile(e.target.files?.[0] || null)} />
         </label>
 
         <div className="mt-2 flex gap-3">

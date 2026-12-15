@@ -34,6 +34,8 @@ export const ROUTES = {
   ADMIN_CITIES: '/admin/cities',
   ADMIN_EVENT_SECTORS: '/admin/event-sectors',
   ADMIN_DOWNLOADS: '/admin/downloads',
+  ADMIN_RTI_MENUS: '/admin/rti-menus',
+  ADMIN_ANNOUNCEMENTS: '/admin/announcements',
   ADMIN_GALLERY: '/admin/gallery',
   ADMIN_DOWNLOAD_CATEGORIES: '/admin/download-categories',
   ADMIN_PAGES: '/admin/pages',

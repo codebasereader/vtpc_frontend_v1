@@ -40,10 +40,15 @@ const RoleForm = lazy(() => import('../pages/admin/Roles/RoleForm'))
 const RoleAccess = lazy(() => import('../pages/admin/RoleAccess'))
 const AuditLogs = lazy(() => import('../pages/admin/AuditLogs'))
 const ChangePassword = lazy(() => import('../pages/admin/ChangePassword'))
-const GIEnquiries = lazy(() => import('../pages/admin/GIEnquiries'))
-const ContactEnquiries = lazy(() => import('../pages/admin/ContactEnquiries'))
+// GI Enquiries and Contact Enquiries are no longer in use — hidden; restore these with their routes below.
+// const GIEnquiries = lazy(() => import('../pages/admin/GIEnquiries'))
+// const ContactEnquiries = lazy(() => import('../pages/admin/ContactEnquiries'))
 const DownloadCategoriesList = lazy(() => import('../pages/admin/DownloadCategories/DownloadCategoriesList'))
 const DownloadCategoryForm = lazy(() => import('../pages/admin/DownloadCategories/DownloadCategoryForm'))
+const RtiMenusList = lazy(() => import('../pages/admin/RtiMenus/RtiMenusList'))
+const RtiMenuForm = lazy(() => import('../pages/admin/RtiMenus/RtiMenuForm'))
+const AnnouncementsList = lazy(() => import('../pages/admin/Announcements/AnnouncementsList'))
+const AnnouncementForm = lazy(() => import('../pages/admin/Announcements/AnnouncementForm'))
 const DownloadsList = lazy(() => import('../pages/admin/Downloads/DownloadsList'))
 const DownloadForm = lazy(() => import('../pages/admin/Downloads/DownloadForm'))
 const PagesList = lazy(() => import('../pages/admin/Pages/PagesList'))
@@ -64,16 +69,18 @@ const BUILT_SECTIONS = [
   'taluks',
   'warehouses',
   'giProducts',
-  'giEnquiries',
+  // 'giEnquiries',
   'forms',
   'users',
   'roles',
   'roleAccess',
   'auditLogs',
-  'contactEnquiries',
+  // 'contactEnquiries',
   'focusSectors',
   'downloadCategories',
   'downloads',
+  'rtiMenus',
+  'announcements',
   'pages',
   'visitorAnalytics',
   'marketData',
@@ -385,6 +392,7 @@ export default function AdminRoutes() {
               </ProtectedRoute>
             }
           />
+          {/* Contact Enquiries — no longer in use.
           <Route
             path="contact-enquiries"
             element={
@@ -393,6 +401,7 @@ export default function AdminRoutes() {
               </ProtectedRoute>
             }
           />
+          */}
           <Route
             path="forms"
             element={
@@ -497,11 +506,61 @@ export default function AdminRoutes() {
               </ProtectedRoute>
             }
           />
+          {/* GI Enquiries — no longer in use.
           <Route
             path="gi-enquiries"
             element={
               <ProtectedRoute>
                 <GIEnquiries />
+              </ProtectedRoute>
+            }
+          />
+          */}
+          <Route
+            path="announcements"
+            element={
+              <ProtectedRoute>
+                <AnnouncementsList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="announcements/new"
+            element={
+              <ProtectedRoute>
+                <AnnouncementForm />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="announcements/:id/edit"
+            element={
+              <ProtectedRoute>
+                <AnnouncementForm />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="rti-menus"
+            element={
+              <ProtectedRoute>
+                <RtiMenusList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="rti-menus/new"
+            element={
+              <ProtectedRoute>
+                <RtiMenuForm />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="rti-menus/:id/edit"
+            element={
+              <ProtectedRoute>
+                <RtiMenuForm />
               </ProtectedRoute>
             }
           />

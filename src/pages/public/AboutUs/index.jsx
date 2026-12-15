@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { parseEmails } from '../../../lib/emails'
 import { useSelector } from 'react-redux'
 import {
   HeartHandshake,
@@ -411,12 +412,12 @@ function OfficeCard({ office, className = '' }) {
           {office.phone}
         </p>
       )}
-      {office.email && (
-        <p className="mt-1 flex items-center gap-2 text-sm text-white/80">
+      {parseEmails(office.email).map((email) => (
+        <p key={email} className="mt-1 flex items-center gap-2 text-sm text-white/80">
           <Mail size={14} className="shrink-0 text-brand-gold" aria-hidden="true" />
-          {office.email}
+          {email}
         </p>
-      )}
+      ))}
     </div>
   )
 }

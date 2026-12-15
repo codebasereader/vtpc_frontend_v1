@@ -7,8 +7,10 @@ import { getBilingualText } from '../../../../lib/bilingual'
 import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import { filterBySearch } from '../../../../lib/search'
+import { useAccess } from '../../../../lib/access'
 
 export default function PagesList() {
+  const { can } = useAccess()
   const [pages, setPages] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -59,13 +61,15 @@ export default function PagesList() {
             the footer and reachable at <code className="text-xs">/&lt;slug&gt;</code>.
           </p>
         </div>
-        <Link
+        {can('pages', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_PAGES}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Page
         </Link>
+)}
       </div>
 
       {error && (
@@ -146,14 +150,17 @@ export default function PagesList() {
                     >
                       <Eye size={16} />
                     </button>
-                    <Link
+                    {can('pages', 'edit') && (
+<Link
                       to={`${ROUTES.ADMIN_PAGES}/${page.id}/edit`}
                       aria-label={`Edit ${titleEn}`}
                       className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                     >
                       <Pencil size={16} />
                     </Link>
-                    <button
+)}
+                    {can('pages', 'delete') && (
+<button
                       type="button"
                       onClick={() => setPendingDeleteId(page.id)}
                       aria-label={`Delete ${titleEn}`}
@@ -161,6 +168,7 @@ export default function PagesList() {
                     >
                       <Trash2 size={16} />
                     </button>
+)}
                   </div>
                 )}
               </li>

@@ -125,7 +125,7 @@ export default function WarehouseForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Warehouse name
+          <span>Warehouse name<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={name}
@@ -137,7 +137,7 @@ export default function WarehouseForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Facility type
+          <span>Facility type<span className="text-red-600" aria-hidden="true"> *</span></span>
           <select value={type} onChange={(e) => setType(e.target.value)} required className={inputClass}>
             <option value="">— Select type —</option>
             {WAREHOUSE_TYPES.map((item) => (
@@ -150,7 +150,7 @@ export default function WarehouseForm() {
 
         <div className="grid grid-cols-2 gap-4">
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            District
+            <span>District<span className="text-red-600" aria-hidden="true"> *</span></span>
             <select
               value={district}
               onChange={(e) => handleDistrictChange(e.target.value)}

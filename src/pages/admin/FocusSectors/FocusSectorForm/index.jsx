@@ -5,6 +5,7 @@ import { getSectors, createSector, updateSector } from '../../../../api/sectorsA
 import { ROUTES } from '../../../../constants/routes'
 import { SECTOR_ICON_OPTIONS } from '../../../../constants/sectorIcons'
 import Button from '../../../../components/Button'
+import FileInput from '../../../../components/FileInput'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -140,7 +141,7 @@ export default function FocusSectorForm() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            Name (English)
+            <span>Name (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
             <input
               type="text"
               value={nameEn}
@@ -163,7 +164,7 @@ export default function FocusSectorForm() {
         </div>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Description (English)
+          <span>Description (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <textarea
             value={descriptionEn}
             onChange={(e) => setDescriptionEn(e.target.value)}
@@ -217,16 +218,14 @@ export default function FocusSectorForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Image
+          <span>Image{!isEditMode && <span className="text-red-600" aria-hidden="true"> *</span>}</span>
           {existingImage && !imageFile && (
             <img src={existingImage} alt="" className="mb-2 h-24 w-40 rounded-lg object-cover" />
           )}
-          <input
-            type="file"
+          <FileInput
             accept="image/*"
             onChange={(e) => setImageFile(e.target.files?.[0] || null)}
             required={!isEditMode}
-            className="text-sm"
           />
         </label>
 

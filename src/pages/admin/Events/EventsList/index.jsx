@@ -10,6 +10,7 @@ import { describeEventDate, getEventStatus, matchesDateRange } from '../../../..
 import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, DateRangeFilter, NoResults } from '../../../../components/ListFilters'
 import { matchesSearch, startOfDay, endOfDay } from '../../../../lib/search'
+import { useAccess } from '../../../../lib/access'
 
 const TYPE_BADGE = {
   domestic: 'bg-blue-50 text-blue-700',
@@ -17,6 +18,7 @@ const TYPE_BADGE = {
 }
 
 export default function EventsList() {
+  const { can } = useAccess()
   const [events, setEvents] = useState([])
   const [cities, setCities] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -82,13 +84,15 @@ export default function EventsList() {
     <div>
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-brand-dark">Events</h1>
-        <Link
+        {can('events', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_EVENTS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Event
         </Link>
+)}
       </div>
 
       {error && (
@@ -215,14 +219,17 @@ export default function EventsList() {
                     >
                       <Eye size={16} />
                     </button>
-                    <Link
+                    {can('events', 'edit') && (
+<Link
                       to={`${ROUTES.ADMIN_EVENTS}/${event.id}/edit`}
                       aria-label={`Edit ${titleEn}`}
                       className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                     >
                       <Pencil size={16} />
                     </Link>
-                    <button
+)}
+                    {can('events', 'delete') && (
+<button
                       type="button"
                       onClick={() => setPendingDeleteId(event.id)}
                       aria-label={`Delete ${titleEn}`}
@@ -230,6 +237,7 @@ export default function EventsList() {
                     >
                       <Trash2 size={16} />
                     </button>
+)}
                   </div>
                 )}
               </li>

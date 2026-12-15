@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CircleAlert, CircleCheck, Download, FileSpreadsheet, Loader2, Minus, Trash2, TriangleAlert, Upload } from 'lucide-react'
-import { deleteMarketRelease, getMarketReleases, publishMarketRelease } from '../../../api/marketIntelligenceApi'
+import { deleteMarketRelease, getMarketRelease, getMarketReleases, publishMarketRelease } from '../../../api/marketIntelligenceApi'
+import { downloadMarketRelease } from '../../../lib/marketData/export'
 import { parseMarketWorkbooks, releaseCoverage } from '../../../lib/marketData/parse'
 import { TEMPLATE_FILE_NAME } from '../../../lib/marketData/template'
 import ConfirmDialog from '../../../components/ConfirmDialog'
+import { useAccess } from '../../../lib/access'
 
 const cardClass = 'rounded-2xl border border-brand-divider bg-white p-5 sm:p-6'
 
@@ -200,6 +202,7 @@ function Preview({ result, existing, isPublishing, onPublish, onCancel }) {
 }
 
 export default function MarketData() {
+  const { can } = useAccess()
   const [releases, setReleases] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -211,6 +214,7 @@ export default function MarketData() {
   const [confirmReplace, setConfirmReplace] = useState(false)
   const [pendingDelete, setPendingDelete] = useState(null)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [downloadingKey, setDownloadingKey] = useState('')
 
   const loadReleases = useCallback(() => {
     return getMarketReleases()
@@ -239,6 +243,19 @@ export default function MarketData() {
       setError(err.message || 'The file could not be read.')
     } finally {
       setIsReading(false)
+    }
+  }
+
+  // Fetches the full published figures for a period and saves them as an Excel file.
+  async function handleDownload(release) {
+    setDownloadingKey(release.key)
+    setError('')
+    try {
+      await downloadMarketRelease(await getMarketRelease(release.key))
+    } catch (err) {
+      setError(err.message || 'The period could not be downloaded.')
+    } finally {
+      setDownloadingKey('')
     }
   }
 
@@ -326,6 +343,8 @@ export default function MarketData() {
           Download Excel template
         </a>
 
+        {(can('marketData', 'add') || can('marketData', 'edit')) && (
+        <>
         <input
           type="file"
           accept=".xlsx"
@@ -343,6 +362,8 @@ export default function MarketData() {
           {isReading ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Upload size={18} aria-hidden="true" />}
           {isReading ? 'Reading the file…' : result ? 'Choose a different file' : 'Choose Excel file'}
         </label>
+        </>
+        )}
 
         {result && (
           <Preview
@@ -394,12 +415,28 @@ export default function MarketData() {
                     <td className="px-4 py-3 text-right">
                       <button
                         type="button"
+                        onClick={() => handleDownload(release)}
+                        disabled={downloadingKey === release.key}
+                        aria-label={`Download ${release.label} as Excel`}
+                        className="mr-1 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-page disabled:opacity-60"
+                      >
+                        {downloadingKey === release.key ? (
+                          <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Download size={15} aria-hidden="true" />
+                        )}
+                        Download
+                      </button>
+                      {can('marketData', 'delete') && (
+                      <button
+                        type="button"
                         onClick={() => setPendingDelete(release)}
                         className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
                       >
                         <Trash2 size={15} aria-hidden="true" />
                         Remove
                       </button>
+                      )}
                     </td>
                   </tr>
                 ))}

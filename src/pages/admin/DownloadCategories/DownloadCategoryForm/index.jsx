@@ -97,7 +97,7 @@ export default function DownloadCategoryForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name (English)
+          <span>Name (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={nameEn}
@@ -109,7 +109,7 @@ export default function DownloadCategoryForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name (Kannada)
+          <span>Name (Kannada)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={nameKn}
@@ -121,7 +121,7 @@ export default function DownloadCategoryForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Order
+          <span>Order<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="number"
             value={order}

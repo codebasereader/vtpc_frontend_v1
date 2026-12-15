@@ -55,3 +55,11 @@ export function matchesDateRange(event, filterStart, filterEnd) {
   if (filterEnd && start > new Date(filterEnd)) return false
   return true
 }
+
+// Sort comparator: dated events chronologically first; events whose date is
+// still to be announced (TBA) always come last, ordered by their TBA year.
+export function compareEventsTbaLast(a, b) {
+  if (Boolean(a.isDateTBA) !== Boolean(b.isDateTBA)) return a.isDateTBA ? 1 : -1
+  const time = (e) => new Date(e.startDate || `${e.tbaYear}-01-01`).getTime() || 0
+  return time(a) - time(b)
+}

@@ -6,8 +6,10 @@ import { ROUTES } from '../../../../constants/routes'
 import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import { filterBySearch } from '../../../../lib/search'
+import { useAccess } from '../../../../lib/access'
 
 export default function GoverningCouncilList() {
+  const { can } = useAccess()
   const [staff, setStaff] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -65,13 +67,15 @@ export default function GoverningCouncilList() {
             Shown on the About Us Governing Council table, in Sl.No. (order) sequence.
           </p>
         </div>
-        <Link
+        {can('governingCouncil', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_GOVERNING_COUNCIL}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Member
         </Link>
+)}
       </div>
 
       {error && (
@@ -143,14 +147,17 @@ export default function GoverningCouncilList() {
                   >
                     <Eye size={16} />
                   </button>
-                  <Link
+                  {can('governingCouncil', 'edit') && (
+<Link
                     to={`${ROUTES.ADMIN_GOVERNING_COUNCIL}/${member.id}/edit`}
                     aria-label={`Edit ${member.name}`}
                     className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                   >
                     <Pencil size={16} />
                   </Link>
-                  <button
+)}
+                  {can('governingCouncil', 'delete') && (
+<button
                     type="button"
                     onClick={() => setPendingDeleteId(member.id)}
                     aria-label={`Delete ${member.name}`}
@@ -158,6 +165,7 @@ export default function GoverningCouncilList() {
                   >
                     <Trash2 size={16} />
                   </button>
+)}
                 </div>
               )}
             </li>

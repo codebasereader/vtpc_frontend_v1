@@ -87,7 +87,10 @@ export default function AlbumForm() {
     const Tag = rows ? 'textarea' : 'input'
     return (
       <label key={`${key}-${lang}`} className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-        {label} ({lang === 'en' ? 'English' : 'Kannada — optional'})
+        <span>
+          {label} ({lang === 'en' ? 'English' : 'Kannada — optional'})
+          {required && lang === 'en' && <span className="text-red-600" aria-hidden="true"> *</span>}
+        </span>
         <Tag
           value={form[key][lang]}
           onChange={(e) => setText(key, lang, e.target.value)}

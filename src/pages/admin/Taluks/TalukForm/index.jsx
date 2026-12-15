@@ -95,7 +95,7 @@ export default function TalukForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Taluk name
+          <span>Taluk name<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={name}
@@ -107,7 +107,7 @@ export default function TalukForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          District
+          <span>District<span className="text-red-600" aria-hidden="true"> *</span></span>
           <select value={district} onChange={(e) => setDistrict(e.target.value)} required className={inputClass}>
             {districts.map((d) => (
               <option key={d.id} value={d.id}>

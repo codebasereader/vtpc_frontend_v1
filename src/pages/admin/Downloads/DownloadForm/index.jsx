@@ -7,6 +7,7 @@ import { ROUTES } from '../../../../constants/routes'
 import { getBilingualText } from '../../../../lib/bilingual'
 import Button from '../../../../components/Button'
 import { safeUrl } from '../../../../lib/safeUrl'
+import FileInput from '../../../../components/FileInput'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -137,7 +138,7 @@ export default function DownloadForm() {
           )}
 
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            Title (English)
+            <span>Title (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
             <input
               type="text"
               value={titleEn}
@@ -149,7 +150,7 @@ export default function DownloadForm() {
           </label>
 
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            Title (Kannada)
+            <span>Title (Kannada)<span className="text-red-600" aria-hidden="true"> *</span></span>
             <input
               type="text"
               value={titleKn}
@@ -161,7 +162,7 @@ export default function DownloadForm() {
           </label>
 
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            Category
+            <span>Category<span className="text-red-600" aria-hidden="true"> *</span></span>
             <select value={category} onChange={(e) => handleCategoryChange(e.target.value)} required className={inputClass}>
               {categories.map((option) => (
                 <option key={option.id} value={option.id}>
@@ -187,7 +188,7 @@ export default function DownloadForm() {
           </label>
 
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            Order
+            <span>Order<span className="text-red-600" aria-hidden="true"> *</span></span>
             <input
               type="number"
               value={order}
@@ -198,7 +199,7 @@ export default function DownloadForm() {
           </label>
 
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            File (PDF/DOC/XLS)
+            <span>File (PDF/DOC/XLS){!isEditMode && <span className="text-red-600" aria-hidden="true"> *</span>}</span>
             {existingFileUrl && !file && (
               <a
                 href={safeUrl(existingFileUrl) || undefined}
@@ -210,12 +211,10 @@ export default function DownloadForm() {
                 View current file
               </a>
             )}
-            <input
-              type="file"
+            <FileInput
               accept=".pdf,.doc,.docx,.xls,.xlsx"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
               required={!isEditMode}
-              className="text-sm"
             />
           </label>
 

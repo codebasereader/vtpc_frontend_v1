@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { X } from 'lucide-react'
+import FileInput from '../../../../components/FileInput'
 
 // Same limit as the backend (GALLERY_MAX_IMAGES).
 const MAX_EXTRA_IMAGES = 5
@@ -56,14 +57,13 @@ export default function ExtraImagesField({ existing, onExistingChange, files, on
           ))}
         </ul>
       )}
-      <input
-        type="file"
+      <FileInput
+        showSelection={false}
         accept="image/*"
         multiple
         disabled={remaining <= 0}
         onChange={handleSelect}
         aria-labelledby="extra-images-label"
-        className="text-sm"
       />
       <span className="text-xs font-normal text-gray-500">
         Shown as thumbnails when a visitor opens the product. Changes apply when you save.

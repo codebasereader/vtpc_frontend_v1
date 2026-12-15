@@ -11,6 +11,7 @@ import {
 import { ROUTES } from '../../../../constants/routes'
 import Button from '../../../../components/Button'
 import RecordDrawer from '../../../../components/RecordDrawer'
+import { useAccess } from '../../../../lib/access'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -54,6 +55,7 @@ function defaultBody(month, year) {
 }
 
 export default function NewsletterIssues() {
+  const { can } = useAccess()
   const [drafts, setDrafts] = useState([])
   const [subscriberCount, setSubscriberCount] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -254,7 +256,7 @@ export default function NewsletterIssues() {
             </select>
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            Year
+            <span>Year<span className="text-red-600" aria-hidden="true"> *</span></span>
             <input
               type="number"
               value={year}
@@ -266,7 +268,7 @@ export default function NewsletterIssues() {
         </div>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Subject
+          <span>Subject<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={subject}
@@ -282,7 +284,7 @@ export default function NewsletterIssues() {
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
             <label htmlFor="newsletter-body" className="text-sm font-medium text-brand-dark">
-              Message (HTML)
+              <span>Message (HTML)<span className="text-red-600" aria-hidden="true"> *</span></span>
             </label>
             <button
               type="button"
@@ -432,6 +434,7 @@ export default function NewsletterIssues() {
                     >
                       <Eye size={16} />
                     </button>
+                    {can('newsletterIssues', 'add') && (
                     <button
                       type="button"
                       onClick={() => setConfirmSendId(draft.id)}
@@ -440,6 +443,8 @@ export default function NewsletterIssues() {
                       <Send size={14} aria-hidden="true" />
                       {draft.status === 'failed' ? 'Retry send' : 'Send now'}
                     </button>
+                    )}
+                    {can('newsletterIssues', 'delete') && (
                     <button
                       type="button"
                       onClick={() => handleDelete(draft.id)}
@@ -448,6 +453,7 @@ export default function NewsletterIssues() {
                     >
                       <Trash2 size={16} />
                     </button>
+                    )}
                   </>
                 )}
               </div>

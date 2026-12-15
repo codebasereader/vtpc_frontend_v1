@@ -93,7 +93,7 @@ export default function PageForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Title (English)
+          <span>Title (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={titleEn}
@@ -108,7 +108,7 @@ export default function PageForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Title (Kannada)
+          <span>Title (Kannada)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={titleKn}
@@ -120,7 +120,7 @@ export default function PageForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Body (English) — HTML
+          <span>Body (English) — HTML<span className="text-red-600" aria-hidden="true"> *</span></span>
           <textarea
             value={bodyEn}
             onChange={(e) => setBodyEn(e.target.value)}

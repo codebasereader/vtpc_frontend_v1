@@ -6,8 +6,10 @@ import { ROUTES } from '../../../../constants/routes'
 import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import { filterBySearch } from '../../../../lib/search'
+import { useAccess } from '../../../../lib/access'
 
 export default function CitiesList() {
+  const { can } = useAccess()
   const [cities, setCities] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -57,13 +59,15 @@ export default function CitiesList() {
             Master list of event cities — used by the Events form and the public filters.
           </p>
         </div>
-        <Link
+        {can('cities', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_CITIES}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add City
         </Link>
+)}
       </div>
 
       {error && (
@@ -137,14 +141,17 @@ export default function CitiesList() {
                   >
                     <Eye size={16} />
                   </button>
-                  <Link
+                  {can('cities', 'edit') && (
+<Link
                     to={`${ROUTES.ADMIN_CITIES}/${city.id}/edit`}
                     aria-label={`Edit ${city.name}`}
                     className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                   >
                     <Pencil size={16} />
                   </Link>
-                  <button
+)}
+                  {can('cities', 'delete') && (
+<button
                     type="button"
                     onClick={() => setPendingDeleteId(city.id)}
                     aria-label={`Delete ${city.name}`}
@@ -152,6 +159,7 @@ export default function CitiesList() {
                   >
                     <Trash2 size={16} />
                   </button>
+)}
                 </div>
               )}
             </li>

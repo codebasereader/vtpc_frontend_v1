@@ -297,7 +297,7 @@ export const championServiceSectors = {
             item('Development of ICD in Kolar', 'ಕೋಲಾರದಲ್ಲಿ ಐಸಿಡಿ ಅಭಿವೃದ್ಧಿ'),
             item('Approach roads to industrial areas', 'ಕೈಗಾರಿಕಾ ಪ್ರದೇಶಗಳಿಗೆ ಸಂಪರ್ಕ ರಸ್ತೆಗಳು'),
             item('Improvement of road connectivity', 'ರಸ್ತೆ ಸಂಪರ್ಕದ ಸುಧಾರಣೆ'),
-            item('Hassan-Mangaluru Tunnel Corridor', 'ಹಾಸನ-ಮಂಗಳೂರು ಸುರಂಗ ಕಾರಿಡಾರ್'),
+            item('Hassan-Mangalore Tunnel Corridor', 'ಹಾಸನ-ಮಂಗಳೂರು ಸುರಂಗ ಕಾರಿಡಾರ್'),
           ],
         },
         sector: {

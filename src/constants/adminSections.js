@@ -12,9 +12,11 @@ import {
   Signpost,
   Warehouse,
   FolderTree,
+  Scale,
+  Megaphone,
   BarChart3,
-  MessageSquare,
-  PhoneCall,
+  // MessageSquare, // GI Enquiries (hidden)
+  // PhoneCall, // Contact Enquiries (hidden)
   ClipboardList,
   UserCog,
   ShieldCheck,
@@ -77,7 +79,8 @@ export const ADMIN_NAV_GROUPS = [
     items: [
       { key: 'forms', title: 'Forms', path: ROUTES.ADMIN_FORMS, icon: ClipboardList },
       { key: 'giProducts', title: 'GI Products', path: ROUTES.ADMIN_GI_PRODUCTS, icon: Award },
-      { key: 'giEnquiries', title: 'GI Enquiries', path: ROUTES.ADMIN_GI_ENQUIRIES, icon: MessageSquare },
+      // GI Enquiries — no longer in use, hidden from the admin menu.
+      // { key: 'giEnquiries', title: 'GI Enquiries', path: ROUTES.ADMIN_GI_ENQUIRIES, icon: MessageSquare },
       {
         key: 'downloadCategories',
         title: 'Download Categories',
@@ -85,6 +88,8 @@ export const ADMIN_NAV_GROUPS = [
         icon: FolderTree,
       },
       { key: 'downloads', title: 'Downloads', path: ROUTES.ADMIN_DOWNLOADS, icon: FileDown },
+      { key: 'rtiMenus', title: 'RTI Menu', path: ROUTES.ADMIN_RTI_MENUS, icon: Scale },
+      { key: 'announcements', title: 'Announcements', path: ROUTES.ADMIN_ANNOUNCEMENTS, icon: Megaphone },
       { key: 'gallery', title: 'Gallery', path: ROUTES.ADMIN_GALLERY, icon: Images },
       { key: 'pages', title: 'Pages', path: ROUTES.ADMIN_PAGES, icon: FileText },
     ],
@@ -93,12 +98,13 @@ export const ADMIN_NAV_GROUPS = [
     id: 'siteAndNewsletter',
     label: 'Site & Newsletter',
     items: [
-      {
-        key: 'contactEnquiries',
-        title: 'Contact Enquiries',
-        path: ROUTES.ADMIN_CONTACT_ENQUIRIES,
-        icon: PhoneCall,
-      },
+      // Contact Enquiries — no longer in use, hidden from the admin menu.
+      // {
+      //   key: 'contactEnquiries',
+      //   title: 'Contact Enquiries',
+      //   path: ROUTES.ADMIN_CONTACT_ENQUIRIES,
+      //   icon: PhoneCall,
+      // },
       {
         key: 'visitorAnalytics',
         title: 'Visitor Analytics',
@@ -132,6 +138,17 @@ export const ADMIN_SECTIONS = ADMIN_NAV_GROUPS.flatMap((group) => group.items)
 
 /** Grantable pages (everything except the Super-Admin-only area), grouped like the sidebar. */
 export const PERMISSION_GROUPS = ADMIN_NAV_GROUPS.filter((group) => !group.superAdminOnly)
+
+// What a role can be allowed to do in a section, besides opening and viewing it.
+export const PERMISSION_ACTIONS = [
+  { key: 'add', label: 'Add' },
+  { key: 'edit', label: 'Edit' },
+  { key: 'delete', label: 'Delete' },
+]
+// Sections with nothing to add, edit or delete (keep in step with the backend).
+export const VIEW_ONLY_SECTIONS = ['visitorAnalytics', 'newslettersSent']
+export const actionKeysFor = (key) =>
+  VIEW_ONLY_SECTIONS.includes(key) ? [] : PERMISSION_ACTIONS.map((action) => `${key}:${action.key}`)
 
 /** The section a pathname belongs to (e.g. /admin/forms/12/edit → forms), or null. */
 export function sectionForPath(pathname) {

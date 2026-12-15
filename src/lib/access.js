@@ -31,7 +31,8 @@ export function useAccess() {
   return {
     user,
     isSuperAdmin: isSuperAdminUser(user),
-    can: (key) => userCan(user, key),
+    // can('events') = may open it; can('events', 'add' | 'edit' | 'delete') = may change things in it.
+    can: (key, action) => userCan(user, action ? `${key}:${action}` : key),
     canSection: (section) => canAccessSection(user, section),
   }
 }

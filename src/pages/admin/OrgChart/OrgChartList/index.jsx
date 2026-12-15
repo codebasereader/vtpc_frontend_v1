@@ -4,8 +4,10 @@ import { Plus, Pencil, Eye, Trash2, Check, X, UserRound } from 'lucide-react'
 import { getStaff, deleteStaff } from '../../../../api/staffApi'
 import { ROUTES } from '../../../../constants/routes'
 import RecordDrawer from '../../../../components/RecordDrawer'
+import { useAccess } from '../../../../lib/access'
 
 export default function OrgChartList() {
+  const { can } = useAccess()
   const [staff, setStaff] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -60,13 +62,15 @@ export default function OrgChartList() {
             Assistant Director.
           </p>
         </div>
-        <Link
+        {can('orgChart', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_ORG_CHART}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Member
         </Link>
+)}
       </div>
 
       {error && (
@@ -137,14 +141,17 @@ export default function OrgChartList() {
                   >
                     <Eye size={16} />
                   </button>
-                  <Link
+                  {can('orgChart', 'edit') && (
+<Link
                     to={`${ROUTES.ADMIN_ORG_CHART}/${member.id}/edit`}
                     aria-label={`Edit ${member.name}`}
                     className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                   >
                     <Pencil size={16} />
                   </Link>
-                  <button
+)}
+                  {can('orgChart', 'delete') && (
+<button
                     type="button"
                     onClick={() => setPendingDeleteId(member.id)}
                     aria-label={`Delete ${member.name}`}
@@ -152,6 +159,7 @@ export default function OrgChartList() {
                   >
                     <Trash2 size={16} />
                   </button>
+)}
                 </div>
               )}
             </li>

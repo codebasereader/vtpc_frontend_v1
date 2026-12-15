@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, Pencil, Trash2, Inbox, Link2, ExternalLink, Check, ListChecks, ClipboardList } from 'lucide-react'
+import { Plus, Pencil, Copy, Trash2, Inbox, Link2, ExternalLink, Check, ListChecks, ClipboardList } from 'lucide-react'
 import { getAdminForms, setFormActive, deleteForm } from '../../../../api/formsApi'
 import { ROUTES } from '../../../../constants/routes'
 import { getBilingualText } from '../../../../lib/bilingual'
@@ -8,6 +8,7 @@ import { matchesSearch } from '../../../../lib/search'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import ToggleSwitch from '../../../../components/ToggleSwitch'
 import ConfirmDialog from '../../../../components/ConfirmDialog'
+import { useAccess } from '../../../../lib/access'
 
 const TABS = [
   ['all', 'All'],
@@ -18,6 +19,7 @@ const TABS = [
 const publicUrl = (slug) => `${window.location.origin}/forms/${slug}`
 
 export default function FormsList() {
+  const { can } = useAccess()
   const [forms, setForms] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -119,13 +121,15 @@ export default function FormsList() {
             page with a “Click here to Register” link to its own page.
           </p>
         </div>
-        <Link
+        {can('forms', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_FORMS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Create Form
         </Link>
+)}
       </div>
 
       {error && (
@@ -209,6 +213,7 @@ export default function FormsList() {
                       checked={Boolean(form.isActive)}
                       label={`${form.isActive ? 'Deactivate' : 'Activate'} ${getBilingualText(form.title, 'en')}`}
                       busy={togglingId === form.id}
+                      disabled={!can('forms', 'edit')}
                       onChange={() => handleToggle(form)}
                     />
                   </div>
@@ -246,14 +251,27 @@ export default function FormsList() {
                         <ExternalLink size={16} />
                       </a>
                     )}
-                    <Link
+                    {can('forms', 'edit') && (
+<Link
                       to={`${ROUTES.ADMIN_FORMS}/${form.id}/edit`}
                       aria-label={`Edit ${getBilingualText(form.title, 'en')}`}
                       className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                     >
                       <Pencil size={16} />
                     </Link>
-                    <button
+)}
+                    {can('forms', 'add') && (
+<Link
+                      to={`${ROUTES.ADMIN_FORMS}/new?clone=${form.id}`}
+                      aria-label={`Clone ${getBilingualText(form.title, 'en')}`}
+                      title="Clone this form"
+                      className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
+                    >
+                      <Copy size={16} />
+                    </Link>
+)}
+                    {can('forms', 'delete') && (
+<button
                       type="button"
                       onClick={() => setPendingDelete(form)}
                       aria-label={`Delete ${getBilingualText(form.title, 'en')}`}
@@ -261,6 +279,7 @@ export default function FormsList() {
                     >
                       <Trash2 size={16} />
                     </button>
+)}
                   </div>
                 </div>
               </li>

@@ -2,15 +2,26 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Users, CheckCircle2, ShieldCheck, KeyRound, Plus, Check } from 'lucide-react'
 import { getRoles, setRolePermissions } from '../../../api/rolesApi'
-import { PERMISSION_GROUPS } from '../../../constants/adminSections'
+import { PERMISSION_GROUPS, PERMISSION_ACTIONS, VIEW_ONLY_SECTIONS, actionKeysFor } from '../../../constants/adminSections'
 import { ROUTES } from '../../../constants/routes'
 import { matchesSearch } from '../../../lib/search'
 import { SearchInput } from '../../../components/ListFilters'
 import ToggleSwitch from '../../../components/ToggleSwitch'
 import ConfirmDialog from '../../../components/ConfirmDialog'
 
+// ALL_KEYS = the sections (a section key means "can open and view it").
+// ALL_PERMS = those plus every "section:add | edit | delete" key.
 const ALL_KEYS = PERMISSION_GROUPS.flatMap((group) => group.items.map((item) => item.key))
+const ALL_PERMS = ALL_KEYS.flatMap((key) => [key, ...actionKeysFor(key)])
 const TITLES = Object.fromEntries(PERMISSION_GROUPS.flatMap((group) => group.items.map((item) => [item.key, item.title])))
+const ACTION_LABELS = Object.fromEntries(PERMISSION_ACTIONS.map((action) => [action.key, action.label]))
+
+/** "Events" or "Events — Delete" */
+function keyLabel(key) {
+  const [section, action] = key.split(':')
+  return action ? `${TITLES[section] || section} — ${ACTION_LABELS[action] || action}` : TITLES[section] || section
+}
+const sectionCount = (keys) => keys.filter((key) => ALL_KEYS.includes(key)).length
 
 const sameSet = (a, b) => a.length === b.length && a.every((key) => b.includes(key))
 
@@ -49,8 +60,8 @@ export default function RoleAccess() {
   const selected =
     roles.find((role) => role.id === requestedId) || roles.find((role) => !role.isSystem) || roles[0] || null
 
-  const saved = useMemo(() => (selected?.permissions || []).filter((key) => ALL_KEYS.includes(key)), [selected])
-  const current = selected?.isSystem ? ALL_KEYS : drafts[selected?.id] ?? saved
+  const saved = useMemo(() => (selected?.permissions || []).filter((key) => ALL_PERMS.includes(key)), [selected])
+  const current = selected?.isSystem ? ALL_PERMS : drafts[selected?.id] ?? saved
   const isDirty = Boolean(selected && !selected.isSystem && drafts[selected.id] && !sameSet(drafts[selected.id], saved))
   const added = current.filter((key) => !saved.includes(key))
   const removed = saved.filter((key) => !current.includes(key))
@@ -62,12 +73,19 @@ export default function RoleAccess() {
     setDrafts((prev) => ({ ...prev, [selected.id]: next }))
   }
 
+  // Opening a section starts with view only; closing it also removes its add / edit / delete.
   function toggleKey(key) {
-    setCurrent(current.includes(key) ? current.filter((k) => k !== key) : [...current, key])
+    if (current.includes(key)) setCurrent(current.filter((k) => k !== key && !k.startsWith(`${key}:`)))
+    else setCurrent([...current, key])
+  }
+
+  function toggleAction(key, action) {
+    const permission = `${key}:${action}`
+    setCurrent(current.includes(permission) ? current.filter((k) => k !== permission) : [...current, permission])
   }
 
   function toggleGroup(group, enable) {
-    const keys = group.items.map((item) => item.key)
+    const keys = group.items.flatMap((item) => [item.key, ...actionKeysFor(item.key)])
     setCurrent(enable ? [...new Set([...current, ...keys])] : current.filter((k) => !keys.includes(k)))
   }
 
@@ -128,8 +146,8 @@ export default function RoleAccess() {
     <div>
       <h1 className="text-2xl font-bold text-brand-dark">Role Access</h1>
       <p className="mt-1 max-w-2xl text-sm text-gray-600">
-        Choose a role, then switch on the pages it can open. Anything switched off is hidden from the menu and blocked
-        on the server.
+        Choose a role, then switch on the pages it can open (View). For each page you can also allow Add, Edit and
+        Delete. Anything switched off is hidden from the menu and its buttons, and blocked on the server.
       </p>
 
       {error && (
@@ -162,9 +180,9 @@ export default function RoleAccess() {
           <nav aria-label="Roles" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {roles.map((role) => {
               const isSelected = role.id === selected.id
-              const saved = role.isSystem ? ALL_KEYS.length : role.permissions?.filter((k) => ALL_KEYS.includes(k)).length ?? 0
+              const saved = role.isSystem ? ALL_KEYS.length : sectionCount(role.permissions || [])
               // The open role reflects unsaved toggles live.
-              const count = isSelected && !role.isSystem ? current.length : saved
+              const count = isSelected && !role.isSystem ? sectionCount(current) : saved
               const percent = Math.round((count / ALL_KEYS.length) * 100)
               return (
                 <button
@@ -257,14 +275,14 @@ export default function RoleAccess() {
                 <p className="text-sm text-gray-600">
                   {readOnly
                     ? 'Super Admin always has full access, including pages added later. This cannot be changed.'
-                    : `${current.length} of ${ALL_KEYS.length} pages enabled${selected.userCount ? ` · ${selected.userCount} user${selected.userCount === 1 ? '' : 's'}` : ' · no users yet'}`}
+                    : `${sectionCount(current)} of ${ALL_KEYS.length} pages enabled${selected.userCount ? ` · ${selected.userCount} user${selected.userCount === 1 ? '' : 's'}` : ' · no users yet'}`}
                 </p>
               </div>
               {!readOnly && (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setCurrent([...ALL_KEYS])}
+                    onClick={() => setCurrent([...ALL_PERMS])}
                     className="rounded-lg border border-brand-divider px-3 py-1.5 text-sm font-medium text-brand-dark hover:bg-brand-page"
                   >
                     Enable all
@@ -290,7 +308,8 @@ export default function RoleAccess() {
               {filteredGroups.map((group) => {
                 const groupKeys = group.items.map((item) => item.key)
                 const enabledCount = groupKeys.filter((key) => current.includes(key)).length
-                const allOn = enabledCount === groupKeys.length
+                const groupAll = group.items.flatMap((item) => [item.key, ...actionKeysFor(item.key)])
+                const allOn = groupAll.every((key) => current.includes(key))
                 return (
                   <div key={group.id} className="overflow-hidden rounded-xl border border-brand-divider bg-white">
                     <div className="flex items-center justify-between gap-3 border-b border-brand-divider bg-brand-page px-4 py-3">
@@ -311,6 +330,17 @@ export default function RoleAccess() {
                         </label>
                       )}
                     </div>
+                    <div className="flex items-center justify-between gap-3 border-b border-brand-divider bg-white px-4 py-2 text-[11px] font-bold tracking-wide text-gray-500 uppercase">
+                      <span>Page</span>
+                      <span className="grid shrink-0 grid-cols-4 gap-2 text-center sm:gap-4">
+                        <span className="w-11">View</span>
+                        {PERMISSION_ACTIONS.map((action) => (
+                          <span key={action.key} className="w-11">
+                            {action.label}
+                          </span>
+                        ))}
+                      </span>
+                    </div>
                     <ul className="divide-y divide-brand-divider">
                       {group.items.map((item) => {
                         const Icon = item.icon
@@ -329,14 +359,35 @@ export default function RoleAccess() {
                                 {item.title}
                               </span>
                             </span>
-                            <span className="flex items-center gap-3">
-                              <span className="hidden text-xs font-semibold text-gray-500 sm:inline">{on ? 'Allowed' : 'No access'}</span>
-                              <ToggleSwitch
-                                checked={on}
-                                disabled={readOnly}
-                                label={`${item.title} for ${selected.name}`}
-                                onChange={() => toggleKey(item.key)}
-                              />
+                            <span className="grid shrink-0 grid-cols-4 gap-2 sm:gap-4">
+                              <span className="flex w-11 justify-center">
+                                <ToggleSwitch
+                                  checked={on}
+                                  disabled={readOnly}
+                                  label={`View ${item.title} for ${selected.name}`}
+                                  onChange={() => toggleKey(item.key)}
+                                />
+                              </span>
+                              {PERMISSION_ACTIONS.map((action) => {
+                                const permission = `${item.key}:${action.key}`
+                                const applies = !VIEW_ONLY_SECTIONS.includes(item.key)
+                                return (
+                                  <span key={action.key} className="flex w-11 justify-center">
+                                    {applies ? (
+                                      <ToggleSwitch
+                                        checked={on && current.includes(permission)}
+                                        disabled={readOnly || !on}
+                                        label={`${action.label} ${item.title} for ${selected.name}`}
+                                        onChange={() => toggleAction(item.key, action.key)}
+                                      />
+                                    ) : (
+                                      <span className="self-center text-gray-300" aria-hidden="true">
+                                        —
+                                      </span>
+                                    )}
+                                  </span>
+                                )
+                              })}
                             </span>
                           </li>
                         )
@@ -387,8 +438,8 @@ export default function RoleAccess() {
         title="Remove access?"
         message={
           selected
-            ? `${selected.userCount} user${selected.userCount === 1 ? '' : 's'} with the “${selected.name}” role will immediately lose access to: ${removed
-                .map((key) => TITLES[key])
+            ? `${selected.userCount} user${selected.userCount === 1 ? '' : 's'} with the “${selected.name}” role will immediately lose: ${removed
+                .map(keyLabel)
                 .join(', ')}.`
             : ''
         }

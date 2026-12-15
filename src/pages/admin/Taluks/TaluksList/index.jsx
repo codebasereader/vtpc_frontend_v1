@@ -5,8 +5,10 @@ import { getTaluks, deleteTaluk } from '../../../../api/taluksApi'
 import { getDistricts } from '../../../../api/districtsApi'
 import { ROUTES } from '../../../../constants/routes'
 import RecordDrawer from '../../../../components/RecordDrawer'
+import { useAccess } from '../../../../lib/access'
 
 export default function TaluksList() {
+  const { can } = useAccess()
   const [taluks, setTaluks] = useState([])
   const [districts, setDistricts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -61,13 +63,15 @@ export default function TaluksList() {
             Master list of taluks per district — used by the Warehouse Facilities filters on Exporter Corner.
           </p>
         </div>
-        <Link
+        {can('taluks', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_TALUKS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Taluk
         </Link>
+)}
       </div>
 
       {error && (
@@ -132,14 +136,17 @@ export default function TaluksList() {
                   >
                     <Eye size={16} />
                   </button>
-                  <Link
+                  {can('taluks', 'edit') && (
+<Link
                     to={`${ROUTES.ADMIN_TALUKS}/${taluk.id}/edit`}
                     aria-label={`Edit ${taluk.name}`}
                     className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                   >
                     <Pencil size={16} />
                   </Link>
-                  <button
+)}
+                  {can('taluks', 'delete') && (
+<button
                     type="button"
                     onClick={() => setPendingDeleteId(taluk.id)}
                     aria-label={`Delete ${taluk.name}`}
@@ -147,6 +154,7 @@ export default function TaluksList() {
                   >
                     <Trash2 size={16} />
                   </button>
+)}
                 </div>
               )}
             </li>

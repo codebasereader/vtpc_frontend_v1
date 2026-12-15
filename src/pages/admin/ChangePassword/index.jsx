@@ -15,7 +15,7 @@ function PasswordField({ label, value, onChange, autoComplete, hint }) {
   const [visible, setVisible] = useState(false)
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-      {label}
+      <span>{label}<span className="text-red-600" aria-hidden="true"> *</span></span>
       <span className="relative">
         <input
           type={visible ? 'text' : 'password'}

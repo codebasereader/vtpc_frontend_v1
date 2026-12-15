@@ -7,8 +7,10 @@ import { getBilingualText } from '../../../../lib/bilingual'
 import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import { filterBySearch } from '../../../../lib/search'
+import { useAccess } from '../../../../lib/access'
 
 export default function DownloadCategoriesList() {
+  const { can } = useAccess()
   const [categories, setCategories] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -59,13 +61,15 @@ export default function DownloadCategoriesList() {
             category in the Downloads section.
           </p>
         </div>
-        <Link
+        {can('downloadCategories', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_DOWNLOAD_CATEGORIES}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Category
         </Link>
+)}
       </div>
 
       {error && (
@@ -142,14 +146,17 @@ export default function DownloadCategoriesList() {
                     >
                       <Eye size={16} />
                     </button>
-                    <Link
+                    {can('downloadCategories', 'edit') && (
+<Link
                       to={`${ROUTES.ADMIN_DOWNLOAD_CATEGORIES}/${category.id}/edit`}
                       aria-label={`Edit ${nameEn}`}
                       className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                     >
                       <Pencil size={16} />
                     </Link>
-                    <button
+)}
+                    {can('downloadCategories', 'delete') && (
+<button
                       type="button"
                       onClick={() => setPendingDeleteId(category.id)}
                       aria-label={`Delete ${nameEn}`}
@@ -157,6 +164,7 @@ export default function DownloadCategoriesList() {
                     >
                       <Trash2 size={16} />
                     </button>
+)}
                   </div>
                 )}
               </li>

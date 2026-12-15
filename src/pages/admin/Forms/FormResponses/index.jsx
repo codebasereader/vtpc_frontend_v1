@@ -22,6 +22,7 @@ import ConfirmDialog from '../../../../components/ConfirmDialog'
 import { getBilingualText } from '../../../../lib/bilingual'
 import { matchesSearch, isWithinDates, formatCsvDate } from '../../../../lib/search'
 import { formatAnswer } from '../../../../lib/forms'
+import { useAccess } from '../../../../lib/access'
 
 const PAGE_SIZES = [10, 25, 50, 100]
 
@@ -68,6 +69,7 @@ function answerMap(response) {
 }
 
 export default function FormResponses() {
+  const { can } = useAccess()
   const { id } = useParams()
 
   const [form, setForm] = useState(null)
@@ -442,6 +444,7 @@ export default function FormResponses() {
                           >
                             <Eye size={16} />
                           </button>
+                          {can('forms', 'delete') && (
                           <button
                             type="button"
                             onClick={() => setPendingDelete(row)}
@@ -450,6 +453,7 @@ export default function FormResponses() {
                           >
                             <Trash2 size={16} />
                           </button>
+                          )}
                         </div>
                       </td>
                     </tr>

@@ -95,7 +95,7 @@ created first is fine):
 ```json
 [
   { "id": "…", "slug": "emtp-mangaluru",
-    "title": { "en": "Export Management Training Programme … Mangaluru, 26th–31st October 2026", "kn": "" } }
+    "title": { "en": "Export Management Training Programme … Mangalore, 26th–31st October 2026", "kn": "" } }
 ]
 ```
 

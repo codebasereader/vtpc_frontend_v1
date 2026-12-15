@@ -47,7 +47,7 @@ DELETE /admin/staff/:id      auth required
   Sl.No., `name` → Member, `role` → Designation. `photo` is unused for
   this group (the reference table has no photos).
 - **Offices**: the reference site's real 5 regional offices (Bengaluru HQ,
-  Dharwad, Mysuru, Kalaburagi, Mangaluru) have no `photo` field in the
+  Dharwad, Mysuru, Kalaburagi, Mangalore) have no `photo` field in the
   schema and none was requested — the About page uses a single combined
   Karnataka-map graphic instead of per-office building photos.
 

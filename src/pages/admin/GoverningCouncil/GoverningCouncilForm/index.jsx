@@ -96,7 +96,7 @@ export default function GoverningCouncilForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Member (name / office held)
+          <span>Member (name / office held)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <textarea
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -108,7 +108,7 @@ export default function GoverningCouncilForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Designation
+          <span>Designation<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={role}
@@ -141,7 +141,7 @@ export default function GoverningCouncilForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Sl.No. (order)
+          <span>Sl.No. (order)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="number"
             value={order}

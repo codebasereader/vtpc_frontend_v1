@@ -29,6 +29,10 @@ export const common = {
       en: "Visvesvaraya Trade Promotion Centre (VTPC)",
       kn: "ವಿಶ್ವೇಶ್ವರಯ್ಯ ವ್ಯಾಪಾರ ಉತ್ತೇಜನ ಕೇಂದ್ರ (VTPC)",
     },
+    orgTitle: {
+      en: "Visvesvaraya Trade Promotion Centre",
+      kn: "ವಿಶ್ವೇಶ್ವರಯ್ಯ ವ್ಯಾಪಾರ ಉತ್ತೇಜನ ಕೇಂದ್ರ",
+    },
     openMenu: { en: "Open menu", kn: "ಮೆನು ತೆರೆಯಿರಿ" },
     closeMenu: { en: "Close menu", kn: "ಮೆನು ಮುಚ್ಚಿರಿ" },
   },

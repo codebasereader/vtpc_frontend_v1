@@ -5,8 +5,10 @@ import { getSectors, deleteSector } from '../../../../api/sectorsApi'
 import { getSectorIcon, sortSectors } from '../../../../constants/sectorIcons'
 import { ROUTES } from '../../../../constants/routes'
 import RecordDrawer from '../../../../components/RecordDrawer'
+import { useAccess } from '../../../../lib/access'
 
 export default function FocusSectorsList() {
+  const { can } = useAccess()
   const [sectors, setSectors] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -53,13 +55,15 @@ export default function FocusSectorsList() {
             Sectors shown under "Focus Sectors of Karnataka" on the Exporter Corner page.
           </p>
         </div>
-        <Link
+        {can('focusSectors', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_FOCUS_SECTORS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Focus Sector
         </Link>
+)}
       </div>
 
       {error && (
@@ -153,14 +157,17 @@ export default function FocusSectorsList() {
                         >
                           <Eye size={16} />
                         </button>
-                        <Link
+                        {can('focusSectors', 'edit') && (
+<Link
                           to={`${ROUTES.ADMIN_FOCUS_SECTORS}/${sector.id}/edit`}
                           aria-label={`Edit ${sector.name?.en}`}
                           className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                         >
                           <Pencil size={16} />
                         </Link>
-                        <button
+)}
+                        {can('focusSectors', 'delete') && (
+<button
                           type="button"
                           onClick={() => setPendingDeleteId(sector.id)}
                           aria-label={`Delete ${sector.name?.en}`}
@@ -168,6 +175,7 @@ export default function FocusSectorsList() {
                         >
                           <Trash2 size={16} />
                         </button>
+)}
                       </div>
                     )}
                   </td>

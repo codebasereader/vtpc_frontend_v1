@@ -90,7 +90,7 @@ export default function CityForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          City name
+          <span>City name<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={name}
@@ -113,7 +113,7 @@ export default function CityForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Country
+          <span>Country<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={country}

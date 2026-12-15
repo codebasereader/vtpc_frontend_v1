@@ -8,7 +8,7 @@ import { getBilingualText } from '../../lib/bilingual'
 import { selectLanguage } from '../../redux/slices/localeSlice'
 import { home } from '../../language/home'
 import { events as eventsText } from '../../language/events'
-import { describeEventDate, getEventStatus } from '../../lib/eventDates'
+import { compareEventsTbaLast, describeEventDate, getEventStatus } from '../../lib/eventDates'
 import { ROUTES } from '../../constants/routes'
 
 export default function EventsTeaser() {
@@ -41,7 +41,7 @@ export default function EventsTeaser() {
 
   const upcoming = events
     .filter((event) => getEventStatus(event) === 'upcoming')
-    .sort((a, b) => new Date(a.startDate || `${a.tbaYear}-01-01`) - new Date(b.startDate || `${b.tbaYear}-01-01`))
+    .sort(compareEventsTbaLast)
     .slice(0, 3)
 
   function cityName(slug) {

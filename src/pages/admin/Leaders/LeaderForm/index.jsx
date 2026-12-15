@@ -5,6 +5,7 @@ import { getLeaders, createLeader, updateLeader } from '../../../../api/leadersA
 import { ROUTES } from '../../../../constants/routes'
 import { getBilingualText } from '../../../../lib/bilingual'
 import Button from '../../../../components/Button'
+import FileInput from '../../../../components/FileInput'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -98,7 +99,7 @@ export default function LeaderForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name (English)
+          <span>Name (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={nameEn}
@@ -110,7 +111,7 @@ export default function LeaderForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name (Kannada)
+          <span>Name (Kannada)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={nameKn}
@@ -122,7 +123,7 @@ export default function LeaderForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Designation (English)
+          <span>Designation (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={designationEn}
@@ -134,7 +135,7 @@ export default function LeaderForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Designation (Kannada)
+          <span>Designation (Kannada)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={designationKn}
@@ -146,7 +147,7 @@ export default function LeaderForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Order
+          <span>Order<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="number"
             value={order}
@@ -161,7 +162,7 @@ export default function LeaderForm() {
           {existingPhoto && !photoFile && (
             <img src={existingPhoto} alt="" className="mb-2 h-16 w-16 rounded-full object-cover" />
           )}
-          <input type="file" accept="image/*" onChange={(e) => setPhotoFile(e.target.files?.[0] || null)} className="text-sm" />
+          <FileInput accept="image/*" onChange={(e) => setPhotoFile(e.target.files?.[0] || null)} />
         </label>
 
         <div className="mt-2 flex gap-3">

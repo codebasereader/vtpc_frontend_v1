@@ -173,12 +173,12 @@ export default function UserForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Name
+          <span>Name<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" className={inputClass} />
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Email
+          <span>Email<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="email"
             value={email}
@@ -191,7 +191,7 @@ export default function UserForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Role
+          <span>Role<span className="text-red-600" aria-hidden="true"> *</span></span>
           <select value={roleId} onChange={(e) => setRoleId(e.target.value)} className={inputClass}>
             <option value="" disabled>
               Select a role…
@@ -214,7 +214,9 @@ export default function UserForm() {
 
         {!isEditMode && (
           <div className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-            <label htmlFor="user-password">Temporary password</label>
+            <label htmlFor="user-password">
+              <span>Temporary password<span className="text-red-600" aria-hidden="true"> *</span></span>
+            </label>
             <div className="flex items-center gap-2">
               <span className="relative flex-1">
                 <input

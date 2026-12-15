@@ -4,6 +4,8 @@ import { ArrowLeft } from 'lucide-react'
 import { getOffices, createOffice, updateOffice } from '../../../../api/officesApi'
 import { ROUTES } from '../../../../constants/routes'
 import Button from '../../../../components/Button'
+import EmailListField from './EmailListField'
+import { EMAIL_PATTERN, joinEmails, parseEmails } from '../../../../lib/emails'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -18,7 +20,8 @@ export default function OfficeForm() {
   const [addressEn, setAddressEn] = useState('')
   const [addressKn, setAddressKn] = useState('')
   const [phone, setPhone] = useState('')
-  const [email, setEmail] = useState('')
+  const [emails, setEmails] = useState([])
+  const [pendingEmail, setPendingEmail] = useState('')
   const [mapLink, setMapLink] = useState('')
 
   const [isLoading, setIsLoading] = useState(isEditMode)
@@ -41,7 +44,7 @@ export default function OfficeForm() {
         setAddressEn(office.address?.en || '')
         setAddressKn(office.address?.kn || '')
         setPhone(office.phone || '')
-        setEmail(office.email || '')
+        setEmails(parseEmails(office.email))
         setMapLink(office.mapLink || '')
       })
       .catch((err) => {
@@ -58,9 +61,20 @@ export default function OfficeForm() {
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')
+    // An address typed into the box but not yet added is included, as long as it is valid.
+    let finalEmails = emails
+    if (pendingEmail.trim()) {
+      if (!EMAIL_PATTERN.test(pendingEmail.trim())) {
+        setError('Finish or clear the email you were typing — it is not a valid address.')
+        return
+      }
+      if (!emails.some((e) => e.toLowerCase() === pendingEmail.trim().toLowerCase())) {
+        finalEmails = [...emails, pendingEmail.trim()]
+      }
+    }
     setIsSubmitting(true)
     try {
-      const payload = { name, city, addressEn, addressKn, phone, email, mapLink }
+      const payload = { name, city, addressEn, addressKn, phone, email: joinEmails(finalEmails), mapLink }
       if (isEditMode) {
         await updateOffice(id, payload)
       } else {
@@ -98,7 +112,7 @@ export default function OfficeForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Office name
+          <span>Office name<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={name}
@@ -110,7 +124,7 @@ export default function OfficeForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          City
+          <span>City<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={city}
@@ -122,7 +136,7 @@ export default function OfficeForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Address (English)
+          <span>Address (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <textarea
             value={addressEn}
             onChange={(e) => setAddressEn(e.target.value)}
@@ -155,16 +169,7 @@ export default function OfficeForm() {
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Email
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="e.g. vtpckarnataka@gmail.com"
-            className={inputClass}
-          />
-        </label>
+        <EmailListField emails={emails} onChange={setEmails} pending={pendingEmail} onPendingChange={setPendingEmail} />
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
           Map link (optional)

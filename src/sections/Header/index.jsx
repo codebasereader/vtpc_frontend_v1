@@ -4,13 +4,15 @@ import { useSelector } from 'react-redux'
 import { ROUTES } from '../../constants/routes'
 import { selectLanguage } from '../../redux/slices/localeSlice'
 import { common } from '../../language/common'
-import LeaderStrip from './LeaderStrip'
+import LeaderCard from './LeaderStrip'
+import useLeaders from './useLeaders'
 import NavBar from './NavBar'
 import MobileNavPanel from './MobileNavPanel'
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const language = useSelector(selectLanguage)
+  const leaders = useLeaders()
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), [])
 
   return (
@@ -19,17 +21,37 @@ export default function Header() {
         {common.header.skipToContent[language]}
       </a>
 
-      <div className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between md:px-8 sm:py-5">
-        <Link to={ROUTES.HOME} className="flex w-full shrink-0 items-center justify-between sm:w-auto sm:justify-start sm:gap-4">
-          <img src="/assets/GOK%20LOGO%201.png" alt="Government of Karnataka" className="h-20 w-20 object-contain sm:h-[4.5rem] sm:w-[4.5rem]" />
-          <img src="/assets/Logo.png" alt="VTPC Karnataka" className="h-16 object-contain sm:h-16" />
-          {/* Full name beside the logo; hidden on phones, where it only crowds the row. */}
-          <span className="font-admin hidden max-w-[300px] text-xl font-extrabold uppercase leading-tight tracking-wide text-[#1f4e8c] sm:block">
-            {common.header.orgName[language]}
+      {/* Thin gold-to-red rule across the very top. */}
+      <div className="h-1 bg-gradient-to-r from-brand-gold to-brand-primary" aria-hidden="true" />
+
+      <div className="grid grid-cols-2 items-start gap-x-4 gap-y-4 px-4 py-4 md:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-4">
+        {/* Middle: emblem, title and VTPC logo. First on small screens; hugs the left leader on desktop. */}
+        <Link
+          to={ROUTES.HOME}
+          className="order-first col-span-2 flex items-center justify-center gap-3 sm:gap-4 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-start lg:pl-2 2xl:justify-center 2xl:gap-8"
+        >
+          <img src="/assets/GOK%20LOGO%201.png" alt="Government of Karnataka" className="h-16 w-16 shrink-0 object-contain sm:h-24 sm:w-24 xl:h-24 xl:w-24 2xl:h-32 2xl:w-32" />
+          <span className="min-w-0 text-center">
+            <span
+              className="block text-xl font-bold leading-tight text-brand-dark sm:text-2xl xl:text-[1.7rem] 2xl:text-4xl"
+              style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+            >
+              {common.header.orgTitle[language]}
+            </span>
+            <span className="mt-1 block text-base font-extrabold tracking-wide text-brand-navy sm:text-xl 2xl:text-2xl">(VTPC)</span>
           </span>
+          <img src="/assets/Logo.png" alt="VTPC Karnataka" className="hidden h-14 shrink-0 object-contain sm:block xl:h-16 2xl:h-24" />
         </Link>
 
-        <LeaderStrip />
+        {/* Left: first leader. */}
+        <div className="lg:col-start-1 lg:row-start-1">
+          <LeaderCard leader={leaders[0]} />
+        </div>
+
+        {/* Right: second leader. */}
+        <div className="flex justify-end lg:col-start-3 lg:row-start-1">
+          <LeaderCard leader={leaders[1]} />
+        </div>
       </div>
 
       <NavBar isMobileMenuOpen={isMobileMenuOpen} onToggleMobileMenu={() => setIsMobileMenuOpen(true)} />

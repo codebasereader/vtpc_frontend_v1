@@ -8,6 +8,7 @@ import { common } from '../../language/common'
 import { getOffices } from '../../api/officesApi'
 import { SOCIAL_LINKS } from '../../constants/socialLinks'
 import { getVisitsSummary, getLastUpdated, trackVisit } from '../../api/visitsApi'
+import { parseEmails } from '../../lib/emails'
 
 
 const WEBSITE_PAGES = [
@@ -101,12 +102,12 @@ export default function Footer() {
                     {office.phone}
                   </p>
                 )}
-                {office.email && (
-                  <p className="flex items-center gap-2">
+                {parseEmails(office.email).map((email) => (
+                  <p key={email} className="flex items-center gap-2">
                     <Mail size={14} className="shrink-0 text-brand-gold" aria-hidden="true" />
-                    {office.email}
+                    {email}
                   </p>
-                )}
+                ))}
               </div>
             ) : (
               <p className="mt-4 text-sm text-white/50">—</p>

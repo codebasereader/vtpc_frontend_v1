@@ -9,8 +9,10 @@ import RecordDrawer from '../../../../components/RecordDrawer'
 import { SearchInput, NoResults } from '../../../../components/ListFilters'
 import { matchesSearch } from '../../../../lib/search'
 import { safeUrl } from '../../../../lib/safeUrl'
+import { useAccess } from '../../../../lib/access'
 
 export default function DownloadsList() {
+  const { can } = useAccess()
   const [downloads, setDownloads] = useState([])
   const [categories, setCategories] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -100,13 +102,15 @@ export default function DownloadsList() {
             expandable sub-document.
           </p>
         </div>
-        <Link
+        {can('downloads', 'add') && (
+<Link
           to={`${ROUTES.ADMIN_DOWNLOADS}/new`}
           className="flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-primary-dark"
         >
           <Plus size={18} strokeWidth={2} />
           Add Document
         </Link>
+)}
       </div>
 
       {error && (
@@ -259,14 +263,17 @@ export default function DownloadsList() {
                           >
                             <Eye size={16} />
                           </button>
-                          <Link
+                          {can('downloads', 'edit') && (
+<Link
                             to={`${ROUTES.ADMIN_DOWNLOADS}/${doc.id}/edit`}
                             aria-label={`Edit ${titleEn}`}
                             className="rounded-md p-2 text-gray-500 hover:bg-brand-page hover:text-brand-navy"
                           >
                             <Pencil size={16} />
                           </Link>
-                          <button
+)}
+                          {can('downloads', 'delete') && (
+<button
                             type="button"
                             onClick={() => setPendingDeleteId(doc.id)}
                             aria-label={`Delete ${titleEn}`}
@@ -274,6 +281,7 @@ export default function DownloadsList() {
                           >
                             <Trash2 size={16} />
                           </button>
+)}
                         </div>
                       )}
                     </td>

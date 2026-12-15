@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Plus } from 'lucide-react'
 import { getEvents, createEvent, updateEvent } from '../../../../api/eventsApi'
-import { getCities } from '../../../../api/citiesApi'
-import { getEventSectors } from '../../../../api/eventSectorsApi'
+import { getCities, createCity } from '../../../../api/citiesApi'
+import { getEventSectors, createEventSector } from '../../../../api/eventSectorsApi'
 import { ROUTES } from '../../../../constants/routes'
 import { getBilingualText } from '../../../../lib/bilingual'
 import Button from '../../../../components/Button'
+import SideDrawer from '../../../../components/SideDrawer'
+import { useAccess } from '../../../../lib/access'
 
 const inputClass =
   'rounded-lg border border-brand-divider px-3 py-2.5 text-sm outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15'
@@ -17,6 +19,7 @@ function toDateInputValue(value) {
 }
 
 export default function EventForm() {
+  const { can } = useAccess()
   const { id } = useParams()
   const isEditMode = Boolean(id)
   const navigate = useNavigate()
@@ -39,6 +42,13 @@ export default function EventForm() {
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
+
+  // Quick-add drawer: 'city' | 'sector' | null. Creating one here selects it straight away.
+  const [quickAdd, setQuickAdd] = useState(null)
+  const [quickError, setQuickError] = useState('')
+  const [isQuickSaving, setIsQuickSaving] = useState(false)
+  const [newCity, setNewCity] = useState({ name: '', state: '', country: 'India' })
+  const [newSector, setNewSector] = useState({ nameEn: '', nameKn: '' })
 
   useEffect(() => {
     let isMounted = true
@@ -114,6 +124,39 @@ export default function EventForm() {
     }
   }
 
+  function openQuickAdd(kind) {
+    setQuickError('')
+    setQuickAdd(kind)
+  }
+
+  async function handleQuickAdd(e) {
+    e.preventDefault()
+    setQuickError('')
+    setIsQuickSaving(true)
+    try {
+      if (quickAdd === 'city') {
+        const created = await createCity(newCity)
+        const list = await getCities()
+        setCities(list)
+        const match = created?.id ? created : list.find((c) => c.name === newCity.name.trim())
+        if (match) setCity(match.id)
+        setNewCity({ name: '', state: '', country: 'India' })
+      } else {
+        const created = await createEventSector(newSector)
+        const list = await getEventSectors()
+        setSectors(list)
+        const match = created?.id ? created : list.find((x) => getBilingualText(x.name, 'en') === newSector.nameEn.trim())
+        if (match) setSector(match.id)
+        setNewSector({ nameEn: '', nameKn: '' })
+      }
+      setQuickAdd(null)
+    } catch (err) {
+      setQuickError(err.message || 'Could not save. Please try again.')
+    } finally {
+      setIsQuickSaving(false)
+    }
+  }
+
   if (isLoading) {
     return <p className="text-center text-gray-600">Loading…</p>
   }
@@ -138,7 +181,7 @@ export default function EventForm() {
         )}
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Title (English)
+          <span>Title (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
           <input
             type="text"
             value={titleEn}
@@ -161,16 +204,31 @@ export default function EventForm() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Type
+          <span>Type<span className="text-red-600" aria-hidden="true"> *</span></span>
           <select value={type} onChange={(e) => setType(e.target.value)} required className={inputClass}>
             <option value="domestic">Domestic</option>
             <option value="international">International</option>
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          City
+        <div className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
+          <div className="flex items-center justify-between">
+            <label htmlFor="event-city">
+              <span>City<span className="text-red-600" aria-hidden="true"> *</span></span>
+            </label>
+            {can('cities', 'add') && (
+            <button
+              type="button"
+              onClick={() => openQuickAdd('city')}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:text-brand-primary-dark"
+            >
+              <Plus size={14} />
+              Add City
+            </button>
+            )}
+          </div>
           <select
+            id="event-city"
             value={city}
             onChange={(e) => setCity(e.target.value)}
             required
@@ -187,11 +245,26 @@ export default function EventForm() {
               </option>
             ))}
           </select>
-        </label>
+        </div>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-          Sector
+        <div className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
+          <div className="flex items-center justify-between">
+            <label htmlFor="event-sector">
+              <span>Sector<span className="text-red-600" aria-hidden="true"> *</span></span>
+            </label>
+            {can('eventSectors', 'add') && (
+            <button
+              type="button"
+              onClick={() => openQuickAdd('sector')}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:text-brand-primary-dark"
+            >
+              <Plus size={14} />
+              Add Sector
+            </button>
+            )}
+          </div>
           <select
+            id="event-sector"
             value={sector}
             onChange={(e) => setSector(e.target.value)}
             required
@@ -207,7 +280,7 @@ export default function EventForm() {
               </option>
             ))}
           </select>
-        </label>
+        </div>
 
         <div className="flex flex-col gap-2 rounded-lg border border-brand-divider p-3">
           <label className="flex items-center gap-2 text-sm font-medium text-brand-dark">
@@ -222,7 +295,7 @@ export default function EventForm() {
 
           {isDateTBA ? (
             <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
-              Year
+              <span>Year<span className="text-red-600" aria-hidden="true"> *</span></span>
               <input
                 type="number"
                 value={tbaYear}
@@ -235,7 +308,7 @@ export default function EventForm() {
           ) : (
             <div className="flex flex-col gap-3 sm:flex-row">
               <label className="flex flex-1 flex-col gap-1.5 text-sm font-medium text-brand-dark">
-                Start date
+                <span>Start date<span className="text-red-600" aria-hidden="true"> *</span></span>
                 <input
                   type="date"
                   value={startDate}
@@ -299,6 +372,89 @@ export default function EventForm() {
           </Button>
         </div>
       </form>
+
+      <SideDrawer
+        isOpen={quickAdd !== null}
+        title={quickAdd === 'city' ? 'Add City' : 'Add Sector'}
+        subtitle="It will be selected on this event once saved."
+        onClose={() => setQuickAdd(null)}
+      >
+        <form onSubmit={handleQuickAdd} className="flex flex-col gap-4">
+          {quickError && (
+            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+              {quickError}
+            </p>
+          )}
+          {quickAdd === 'city' ? (
+            <>
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
+                <span>City name<span className="text-red-600" aria-hidden="true"> *</span></span>
+                <input
+                  type="text"
+                  value={newCity.name}
+                  onChange={(e) => setNewCity({ ...newCity, name: e.target.value })}
+                  required
+                  placeholder="e.g. Chennai"
+                  className={inputClass}
+                />
+              </label>
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
+                State (optional)
+                <input
+                  type="text"
+                  value={newCity.state}
+                  onChange={(e) => setNewCity({ ...newCity, state: e.target.value })}
+                  placeholder="e.g. Tamil Nadu"
+                  className={inputClass}
+                />
+              </label>
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
+                <span>Country<span className="text-red-600" aria-hidden="true"> *</span></span>
+                <input
+                  type="text"
+                  value={newCity.country}
+                  onChange={(e) => setNewCity({ ...newCity, country: e.target.value })}
+                  required
+                  placeholder="e.g. India"
+                  className={inputClass}
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
+                <span>Name (English)<span className="text-red-600" aria-hidden="true"> *</span></span>
+                <input
+                  type="text"
+                  value={newSector.nameEn}
+                  onChange={(e) => setNewSector({ ...newSector, nameEn: e.target.value })}
+                  required
+                  placeholder="e.g. Machine Tools / Manufacturing"
+                  className={inputClass}
+                />
+              </label>
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-brand-dark">
+                Name (Kannada)
+                <input
+                  type="text"
+                  value={newSector.nameKn}
+                  onChange={(e) => setNewSector({ ...newSector, nameKn: e.target.value })}
+                  placeholder="ಕನ್ನಡದಲ್ಲಿ ಹೆಸರು"
+                  className={inputClass}
+                />
+              </label>
+            </>
+          )}
+          <div className="mt-2 flex gap-3">
+            <Button type="submit" disabled={isQuickSaving}>
+              {isQuickSaving ? 'Saving…' : quickAdd === 'city' ? 'Create City' : 'Create Sector'}
+            </Button>
+            <Button type="button" variant="secondary" onClick={() => setQuickAdd(null)}>
+              Cancel
+            </Button>
+          </div>
+        </form>
+      </SideDrawer>
     </div>
   )
 }
