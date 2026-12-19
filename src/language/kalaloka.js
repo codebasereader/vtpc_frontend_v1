@@ -8,7 +8,7 @@ export const kalaloka = {
   },
   intro2: {
     en: "Welcome to ‘Kala Loka’ – The Treasures of Karnataka, an exclusive Karnataka Pavilion housed at the domestic bay at Terminal 2 of Kempegowda International Airport, Bengaluru!",
-    kn: "‘ಕಲಾಲೋಕ’ಕ್ಕೆ ಸುಸ್ವಾಗತ – ಕರ್ನಾಟಕದ ಅಮೂಲ್ಯ ನಿಧಿಗಳು. ಬೆಂಗಳೂರಿನ ಕೆಂಪೇಗೌಡ ಅಂತಾರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣದ ಟರ್ಮಿನಲ್ 2ರ ದೇಶೀಯ ವಿಭಾಗದಲ್ಲಿರುವ ವಿಶೇಷ ಕರ್ನಾಟಕ ಪೆವಿಲಿಯನ್!",
+    kn: "‘ಕಲಾಲೋಕ’ಕ್ಕೆ ಸುಸ್ವಾಗತ – ಕರ್ನಾಟಕದ ಅಮೂಲ್ಯ ನಿಧಿಗಳು. ಬೆಂಗಳೂರಿನ ಕೆಂಪೇಗೌಡ ಅಂತರರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣದ ಟರ್ಮಿನಲ್ 2ರ ದೇಶೀಯ ವಿಭಾಗದಲ್ಲಿರುವ ವಿಶೇಷ ಕರ್ನಾಟಕ ಪೆವಿಲಿಯನ್!",
   },
   agenciesHeading: {
     en: "Six Government agencies on one platform",

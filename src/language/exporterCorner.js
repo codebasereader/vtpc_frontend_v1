@@ -2,14 +2,14 @@ export const exporterCorner = {
   pageTitle: { en: "Exporter Corner", kn: "ರಫ್ತುದಾರರ ಅಂಕಣ" },
 
   hero: {
-    eyebrow: { en: "Exporter Corner", kn: "ರಫ್ತುದಾರರ ಅಂಕಣ" },
+    eyebrow: { en: "Exporter Corner", kn: "" },
     heading: {
       en: "Break into Emerging Markets",
       kn: "ಉದಯೋನ್ಮುಖ ಮಾರುಕಟ್ಟೆಗಳನ್ನು ಪ್ರವೇಶಿಸಿ",
     },
     description: {
       en: "Exporter Corner is a one-stop resource for all your export needs. With comprehensive guidance and support, from market research to customs clearance, the exporter corner will help navigate the complexities of international trade and achieve your export goals.",
-      kn: "ರಫ್ತುದಾರರ ಅಂಕಣ ನಿಮ್ಮ ಎಲ್ಲಾ ರಫ್ತು ಅಗತ್ಯಗಳಿಗೆ ಒಂದು-ನಿಲುಗಡೆ ಸಂಪನ್ಮೂಲವಾಗಿದೆ. ಮಾರುಕಟ್ಟೆ ಸಂಶೋಧನೆಯಿಂದ ಕಸ್ಟಮ್ಸ್ ಕ್ಲಿಯರೆನ್ಸ್‌ವರೆಗೆ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಬೆಂಬಲದೊಂದಿಗೆ, ಇದು ಅಂತಾರಾಷ್ಟ್ರೀಯ ವ್ಯಾಪಾರದ ಸಂಕೀರ್ಣತೆಗಳನ್ನು ನ್ಯಾವಿಗೇಟ್ ಮಾಡಲು ಮತ್ತು ನಿಮ್ಮ ರಫ್ತು ಗುರಿಗಳನ್ನು ಸಾಧಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+      kn: "ರಫ್ತುದಾರರ ಅಂಕಣ ನಿಮ್ಮ ಎಲ್ಲಾ ರಫ್ತು ಅಗತ್ಯಗಳಿಗೆ ಒಂದು-ನಿಲುಗಡೆ ಸಂಪನ್ಮೂಲವಾಗಿದೆ. ಮಾರುಕಟ್ಟೆ ಸಂಶೋಧನೆಯಿಂದ ಕಸ್ಟಮ್ಸ್ ಕ್ಲಿಯರೆನ್ಸ್‌ವರೆಗೆ ಸಮಗ್ರ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಬೆಂಬಲದೊಂದಿಗೆ, ಇದು ಅಂತರರಾಷ್ಟ್ರೀಯ ವ್ಯಾಪಾರದ ಸಂಕೀರ್ಣತೆಗಳನ್ನು ನ್ಯಾವಿಗೇಟ್ ಮಾಡಲು ಮತ್ತು ನಿಮ್ಮ ರಫ್ತು ಗುರಿಗಳನ್ನು ಸಾಧಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
     },
   },
 

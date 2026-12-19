@@ -73,9 +73,11 @@ export default function ExporterCorner() {
       >
         <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-dark/80 via-brand-navy-dark/45 to-transparent" />
         <div className="relative mx-auto max-w-6xl">
-          <span className="text-xs font-bold tracking-[0.2em] text-brand-gold uppercase">
-            {t.hero.eyebrow[language]}
-          </span>
+          {t.hero.eyebrow[language] && (
+            <span className="block text-xs font-bold tracking-[0.2em] text-brand-gold uppercase">
+              {t.hero.eyebrow[language]}
+            </span>
+          )}
           <h1 className="mt-2 max-w-2xl text-3xl font-extrabold text-white md:text-4xl lg:text-[2.75rem] lg:leading-tight">
             {t.hero.heading[language]}
           </h1>

@@ -1,3 +1,4 @@
+import { districtName } from '../../../constants/districts'
 import { useMemo } from 'react'
 import { useSelector } from 'react-redux'
 import { selectLanguage } from '../../../redux/slices/localeSlice'
@@ -93,7 +94,7 @@ export default function DistrictPanel({ district, releases, activeKey, onChangeP
   if (hasError || (!isLoading && releases.length === 0)) {
     body = (
       <p className="border-t border-gray-100 pt-4 text-base text-gray-600">
-        {t.noDataFor[language].replace('{district}', district.name)}
+        {t.noDataFor[language].replace('{district}', districtName(district, language))}
       </p>
     )
   } else if (isLoading && !release) {
@@ -101,7 +102,7 @@ export default function DistrictPanel({ district, releases, activeKey, onChangeP
   } else if (!detail) {
     body = (
       <p className="border-t border-gray-100 pt-4 text-base text-gray-600">
-        {t.noDataFor[language].replace('{district}', district.name)}
+        {t.noDataFor[language].replace('{district}', districtName(district, language))}
       </p>
     )
   } else {
@@ -134,7 +135,7 @@ export default function DistrictPanel({ district, releases, activeKey, onChangeP
       }`}
     >
       <div>
-        <h3 className="text-2xl font-bold text-brand-navy-dark">{detail?.name ?? district.name}</h3>
+        <h3 className="text-2xl font-bold text-brand-navy-dark">{language === 'kn' ? districtName(district, language) : (detail?.name ?? district.name)}</h3>
         {releases.length > 0 && (
           <PeriodPills releases={releases} activeKey={activeKey} onChange={onChangePeriod} label={t.period[language]} />
         )}

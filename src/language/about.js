@@ -8,7 +8,7 @@ export const about = {
     },
     description: {
       en: "The Visvesvaraya Trade Promotion Centre (VTPC), established in 1971 as the Visvesvaraya Industrial Trade Centre (VITC) and renamed in 2014, is Karnataka’s designated Nodal Agency for international trade promotion. Operating under the Department of Industries & Commerce, Government of Karnataka, it is named after Bharat Ratna Sir M. Visvesvaraya, a key figure in the state’s industrialization.",
-      kn: "ವಿಶ್ವೇಶ್ವರಯ್ಯ ವ್ಯಾಪಾರ ಉತ್ತೇಜನ ಕೇಂದ್ರ (VTPC), 1971ರಲ್ಲಿ ವಿಶ್ವೇಶ್ವರಯ್ಯ ಕೈಗಾರಿಕಾ ವ್ಯಾಪಾರ ಕೇಂದ್ರ (VITC) ಎಂದು ಸ್ಥಾಪಿಸಲ್ಪಟ್ಟು 2014ರಲ್ಲಿ ಮರುನಾಮಕರಣಗೊಂಡಿತು. ಇದು ಅಂತಾರಾಷ್ಟ್ರೀಯ ವ್ಯಾಪಾರ ಉತ್ತೇಜನಕ್ಕಾಗಿ ಕರ್ನಾಟಕದ ನಿಯೋಜಿತ ನೋಡಲ್ ಏಜೆನ್ಸಿಯಾಗಿದೆ. ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಕೈಗಾರಿಕೆ ಮತ್ತು ವಾಣಿಜ್ಯ ಇಲಾಖೆಯ ಅಡಿಯಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಈ ರಾಜ್ಯದ ಕೈಗಾರಿಕೀಕರಣದ ಪ್ರಮುಖ ವ್ಯಕ್ತಿ ಭಾರತ ರತ್ನ ಸರ್ ಎಂ. ವಿಶ್ವೇಶ್ವರಯ್ಯನವರ ಹೆಸರನ್ನು ಇಡಲಾಗಿದೆ.",
+      kn: "ವಿಶ್ವೇಶ್ವರಯ್ಯ ವ್ಯಾಪಾರ ಉತ್ತೇಜನ ಕೇಂದ್ರ (VTPC), 1971ರಲ್ಲಿ ವಿಶ್ವೇಶ್ವರಯ್ಯ ಕೈಗಾರಿಕಾ ವ್ಯಾಪಾರ ಕೇಂದ್ರ (VITC) ಎಂದು ಸ್ಥಾಪಿಸಲ್ಪಟ್ಟು 2014ರಲ್ಲಿ ಮರುನಾಮಕರಣಗೊಂಡಿತು. ಇದು ಅಂತರರಾಷ್ಟ್ರೀಯ ವ್ಯಾಪಾರ ಉತ್ತೇಜನಕ್ಕಾಗಿ ಕರ್ನಾಟಕದ ನಿಯೋಜಿತ ನೋಡಲ್ ಏಜೆನ್ಸಿಯಾಗಿದೆ. ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಕೈಗಾರಿಕೆ ಮತ್ತು ವಾಣಿಜ್ಯ ಇಲಾಖೆಯ ಅಡಿಯಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಈ ರಾಜ್ಯದ ಕೈಗಾರಿಕೀಕರಣದ ಪ್ರಮುಖ ವ್ಯಕ್ತಿ ಭಾರತ ರತ್ನ ಸರ್ ಎಂ. ವಿಶ್ವೇಶ್ವರಯ್ಯನವರ ಹೆಸರನ್ನು ಇಡಲಾಗಿದೆ.",
     },
     cards: [
       {
@@ -39,7 +39,7 @@ export const about = {
       label: { en: "Vision", kn: "ದೃಷ್ಟಿಕೋನ" },
       text: {
         en: "To position Karnataka as a leader in India’s international trade.",
-        kn: "ಭಾರತದ ಅಂತಾರಾಷ್ಟ್ರೀಯ ವ್ಯಾಪಾರದಲ್ಲಿ ಕರ್ನಾಟಕವನ್ನು ಮುಂಚೂಣಿ ರಾಜ್ಯವಾಗಿ ಸ್ಥಾಪಿಸುವುದು.",
+        kn: "ಭಾರತದ ಅಂತರರಾಷ್ಟ್ರೀಯ ವ್ಯಾಪಾರದಲ್ಲಿ ಕರ್ನಾಟಕವನ್ನು ಮುಂಚೂಣಿ ರಾಜ್ಯವಾಗಿ ಸ್ಥಾಪಿಸುವುದು.",
       },
     },
     mission: {

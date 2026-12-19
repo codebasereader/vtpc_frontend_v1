@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
+import { useSelector } from 'react-redux'
 import mapMarkup from '../../../assets/karnataka-districts-map.svg?raw'
+import { selectLanguage } from '../../../redux/slices/localeSlice'
+import { KARNATAKA_DISTRICTS, districtName } from '../../../constants/districts'
 
 const SELECTED_COLOR = '#c83744'
 
@@ -35,6 +38,13 @@ const LABEL_OVERRIDES = {
   davangere: { dx: 1.5, dy: -12 },
 }
 
+// Kannada labels for the stacked districts (the other names are single words/short phrases).
+const KN_LABEL_TEXT = {
+  'bengaluru-rural': 'ಬೆಂಗಳೂರು\nಗ್ರಾಮಾಂತರ',
+  'bengaluru-urban': 'ಬೆಂಗಳೂರು\nನಗರ',
+  ramanagara: 'ಬೆಂಗಳೂರು ದಕ್ಷಿಣ\n(ರಾಮನಗರ)',
+}
+
 function fillableParts(anchor) {
   // Excludes <path> elements that live inside a <mask> definition — those
   // aren't visible geometry, they're cutout shapes the mask uses, and
@@ -43,6 +53,7 @@ function fillableParts(anchor) {
 }
 
 export default function KarnatakaMap({ selectedId, onSelect }) {
+  const language = useSelector(selectLanguage)
   const containerRef = useRef(null)
 
   useEffect(() => {
@@ -80,8 +91,14 @@ export default function KarnatakaMap({ selectedId, onSelect }) {
         path.style.strokeWidth = '0.9'
       })
 
-      const override = LABEL_OVERRIDES[anchor.getAttribute('data-district')]
-      const name = override?.text ?? anchor.getAttribute('title')
+      const slug = anchor.getAttribute('data-district')
+      const override = LABEL_OVERRIDES[slug]
+      const district = KARNATAKA_DISTRICTS.find((d) => d.slug === slug)
+      // Keep the SVG's English title so switching back to English restores it.
+      if (anchor.dataset.titleEn === undefined) anchor.dataset.titleEn = anchor.getAttribute('title') || ''
+      const isKn = language === 'kn' && Boolean(district)
+      anchor.setAttribute('title', isKn ? districtName(district, language) : anchor.dataset.titleEn)
+      const name = isKn ? (KN_LABEL_TEXT[slug] ?? districtName(district, language)) : (override?.text ?? anchor.dataset.titleEn)
       const svg = anchor.closest('svg')
       if (!name || !svg) return
 
@@ -118,7 +135,7 @@ export default function KarnatakaMap({ selectedId, onSelect }) {
         // ancestor) — skip the label for that district rather than crash.
       }
     })
-  }, [])
+  }, [language])
 
   // Toggle the selected district's fill between its base color and the
   // solid highlight color.
@@ -133,7 +150,7 @@ export default function KarnatakaMap({ selectedId, onSelect }) {
         path.style.fill = color
       })
     })
-  }, [selectedId])
+  }, [selectedId, language])
 
   return (
     <div

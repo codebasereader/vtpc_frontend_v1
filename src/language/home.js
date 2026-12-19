@@ -52,7 +52,7 @@ export const home = {
     titleHighlight: { en: "Trade Prospects", kn: "ವ್ಯಾಪಾರ ಅವಕಾಶಗಳನ್ನು" },
     description: {
       en: "Karnataka has affirmed its status as one of India's leading exporters. The state has garnered investments from international stakeholders, tech pioneers and prominent global enterprises, cementing its place on the world map.",
-      kn: "ಕರ್ನಾಟಕವು ಭಾರತದ ಪ್ರಮುಖ ರಫ್ತುದಾರ ರಾಜ್ಯಗಳಲ್ಲಿ ಒಂದಾಗಿ ತನ್ನ ಸ್ಥಾನವನ್ನು ದೃಢಪಡಿಸಿದೆ. ರಾಜ್ಯವು ಅಂತಾರಾಷ್ಟ್ರೀಯ ಹೂಡಿಕೆದಾರರು, ತಂತ್ರಜ್ಞಾನ ಪ್ರವರ್ತಕರು ಮತ್ತು ಪ್ರಮುಖ ಜಾಗತಿಕ ಸಂಸ್ಥೆಗಳಿಂದ ಹೂಡಿಕೆಗಳನ್ನು ಗಳಿಸಿ, ವಿಶ್ವ ನಕ್ಷೆಯಲ್ಲಿ ತನ್ನ ಸ್ಥಾನವನ್ನು ಭದ್ರಪಡಿಸಿಕೊಂಡಿದೆ.",
+      kn: "ಕರ್ನಾಟಕವು ಭಾರತದ ಪ್ರಮುಖ ರಫ್ತುದಾರ ರಾಜ್ಯಗಳಲ್ಲಿ ಒಂದಾಗಿ ತನ್ನ ಸ್ಥಾನವನ್ನು ದೃಢಪಡಿಸಿದೆ. ರಾಜ್ಯವು ಅಂತರರಾಷ್ಟ್ರೀಯ ಹೂಡಿಕೆದಾರರು, ತಂತ್ರಜ್ಞಾನ ಪ್ರವರ್ತಕರು ಮತ್ತು ಪ್ರಮುಖ ಜಾಗತಿಕ ಸಂಸ್ಥೆಗಳಿಂದ ಹೂಡಿಕೆಗಳನ್ನು ಗಳಿಸಿ, ವಿಶ್ವ ನಕ್ಷೆಯಲ್ಲಿ ತನ್ನ ಸ್ಥಾನವನ್ನು ಭದ್ರಪಡಿಸಿಕೊಂಡಿದೆ.",
     },
     cards: [
       {
