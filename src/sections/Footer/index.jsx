@@ -35,6 +35,13 @@ const WEBSITE_POLICIES = [
 
 // Real logos, from `public/assets/images/footer-logos/` — real destination
 // URLs taken verbatim from the reference site's footer.php.
+// Government of Karnataka department sites that have no logo asset — shown as text links.
+const FOOTER_TEXT_LINKS = [
+  { label: 'industries.karnataka.gov.in', href: 'https://industries.karnataka.gov.in' },
+  { label: 'kiadb.karnataka.gov.in', href: 'https://kiadb.karnataka.gov.in' },
+  { label: 'kssidccms.karnataka.gov.in', href: 'https://kssidccms.karnataka.gov.in' },
+]
+
 const FOOTER_LOGOS = [
   { file: 'meity-1.jpg', alt: 'Ministry of Electronics and IT', href: 'https://www.meity.gov.in/' },
   { file: 'Digital-india-black.jpg', alt: 'Digital India', href: 'https://www.digitalindia.gov.in/' },
@@ -233,6 +240,20 @@ function FooterLogos() {
           </a>
         ))}
       </div>
+      <ul className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-center gap-3">
+        {FOOTER_TEXT_LINKS.map((link) => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-white/20 px-4 py-1.5 text-sm text-white/80 transition-colors hover:border-white/50 hover:text-white"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

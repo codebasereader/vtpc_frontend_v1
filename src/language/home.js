@@ -21,7 +21,7 @@ export const home = {
     },
     description: {
       en: "The Exporters Guide provides detailed steps, practical advice and key resources to help your business navigate the export process and unlock new global opportunities.",
-      kn: "ರಫ್ತುದಾರರ ಮಾರ್ಗದರ್ಶಿಯು ನಿಮ್ಮ ವ್ಯವಹಾರವು ರಫ್ತು ಪ್ರಕ್ರಿಯೆಯನ್ನು ಸುಗಮವಾಗಿ ನಿರ್ವಹಿಸಲು ಮತ್ತು ಹೊಸ ಜಾಗತಿಕ ಅವಕಾಶಗಳನ್ನು ಪಡೆಯಲು ವಿವರವಾದ ಹಂತಗಳು, ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ ಮತ್ತು ಪ್ರಮುಖ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.",
+      kn: "ರಫ್ತುದಾರರ ಮಾರ್ಗದರ್ಶಿಯು ನಿಮ್ಮ ವ್ಯವಹಾರ ಮತ್ತು ರಫ್ತು ಪ್ರಕ್ರಿಯೆಯನ್ನು ಸುಗಮವಾಗಿ ನಿರ್ವಹಿಸಲು ಮತ್ತು ಹೊಸ ಜಾಗತಿಕ ಅವಕಾಶಗಳನ್ನು ಪಡೆಯಲು ವಿವರವಾದ ಹಂತಗಳು, ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ ಮತ್ತು ಪ್ರಮುಖ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.",
     },
     downloadGuide: { en: "Download Guide", kn: "ಮಾರ್ಗದರ್ಶಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ" },
     viewGuideOnline: { en: "View Guide Online", kn: "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ" },
@@ -99,18 +99,18 @@ export const home = {
     drivers: [
       {
         title: {
-          en: "First in attracting investment intentions since 2016",
-          kn: "2016ರಿಂದ ಹೂಡಿಕೆ ಉದ್ದೇಶಗಳನ್ನು ಆಕರ್ಷಿಸುವಲ್ಲಿ ಮೊದಲ ಸ್ಥಾನ",
+          en: "Second in attracting investment intentions",
+          kn: "ಹೂಡಿಕೆ ಉದ್ದೇಶಗಳನ್ನು ಆಕರ್ಷಿಸುವಲ್ಲಿ ಎರಡನೇ ಸ್ಥಾನ",
         },
         subtitle: {
-          en: "A preferred destination for investors worldwide.",
-          kn: "ಪ್ರಪಂಚಾದ್ಯಂತದ ಹೂಡಿಕೆದಾರರಿಗೆ ಆದ್ಯತೆಯ ತಾಣ.",
+          en: "A preferred destination for investors worldwide",
+          kn: "ಪ್ರಪಂಚಾದ್ಯಂತದ ಹೂಡಿಕೆದಾರರಿಗೆ ಆದ್ಯತೆಯ ತಾಣ",
         },
       },
       {
         title: {
-          en: "Fourth largest skilled workforce",
-          kn: "ನಾಲ್ಕನೇ ಅತಿದೊಡ್ಡ ನುರಿತ ಉದ್ಯೋಗಶಕ್ತಿ",
+          en: "Karnataka is home to India's largest tech talent pool",
+          kn: "ಕರ್ನಾಟಕವು ಭಾರತದ ಅತಿದೊಡ್ಡ ತಂತ್ರಜ್ಞಾನ ಪ್ರತಿಭಾ ಸಮೂಹದ ನೆಲೆಯಾಗಿದೆ",
         },
         subtitle: {
           en: "A young, talented and future-ready talent pool.",
@@ -119,8 +119,8 @@ export const home = {
       },
       {
         title: {
-          en: "World's 4th largest technology cluster in Bengaluru",
-          kn: "ಬೆಂಗಳೂರಿನಲ್ಲಿ ವಿಶ್ವದ 4ನೇ ಅತಿದೊಡ್ಡ ತಂತ್ರಜ್ಞಾನ ಸಮೂಹ",
+          en: "Bengaluru is India's largest technology cluster and ranks among the top ten global tech hubs",
+          kn: "ಬೆಂಗಳೂರು ಭಾರತದ ಅತಿದೊಡ್ಡ ತಂತ್ರಜ್ಞಾನ ಸಮೂಹವಾಗಿದ್ದು, ಜಾಗತಿಕ ಅಗ್ರ ಹತ್ತು ತಂತ್ರಜ್ಞಾನ ಕೇಂದ್ರಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ",
         },
         subtitle: {
           en: "Home to global tech leaders and startups.",

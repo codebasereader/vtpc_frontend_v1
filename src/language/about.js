@@ -92,7 +92,7 @@ export const about = {
         title: { en: "GI Policy", kn: "GI ನೀತಿ" },
         description: {
           en: "Implement and Facilitate GI Policy - 2019.",
-          kn: "GI ನೀತಿ - 2019ರ ಅನುಷ್ಠಾನ ಮತ್ತು ಸೌಲಭ್ಯ.",
+          kn: "ಜಿಐ ನೀತಿಯ ಅನುಷ್ಠಾನ ಮತ್ತು ಸುಗಮಗೊಳಿಸುವಿಕೆ",
         },
         pdf: "/assets/pdf/about-page/GI-Policy-Booklet.pdf",
       },
@@ -123,7 +123,7 @@ export const about = {
     heading: { en: "Where to Find Us?", kn: "ನಮ್ಮನ್ನು ಎಲ್ಲಿ ಕಾಣಬಹುದು?" },
     description: {
       en: "Reach VTPC at our head office in Bengaluru or at any of our regional Export Facilitation Centres across Karnataka.",
-      kn: "ಬೆಂಗಳೂರಿನಲ್ಲಿರುವ ನಮ್ಮ ಪ್ರಧಾನ ಕಚೇರಿ ಅಥವಾ ಕರ್ನಾಟಕದಾದ್ಯಂತ ಇರುವ ಯಾವುದೇ ಪ್ರಾದೇಶಿಕ ರಫ್ತು ಕೇಂದ್ರಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+      kn: "ಬೆಂಗಳೂರಿನಲ್ಲಿರುವ ನಮ್ಮ ಪ್ರಧಾನ ಕಛೇರಿ ಅಥವಾ ಕರ್ನಾಟಕದಾದ್ಯಂತ ಇರುವ ಯಾವುದೇ ಪ್ರಾದೇಶಿಕ ರಫ್ತು ಕೇಂದ್ರಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ.",
     },
   },
 

@@ -30,17 +30,25 @@ export default function Header() {
           to={ROUTES.HOME}
           className="order-first col-span-2 flex items-center justify-center gap-3 sm:gap-4 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-start lg:pl-2 2xl:justify-center 2xl:gap-8"
         >
-          <img src="/assets/GOK%20LOGO%201.png" alt="Government of Karnataka" className="h-16 w-16 shrink-0 object-contain sm:h-24 sm:w-24 xl:h-24 xl:w-24 2xl:h-32 2xl:w-32" />
+          <img src="/assets/GOK%20LOGO%201.png" alt="Government of Karnataka" className="h-12 w-12 shrink-0 object-contain sm:h-16 sm:w-16 xl:h-[4.5rem] xl:w-[4.5rem] 2xl:h-24 2xl:w-24" />
           <span className="min-w-0 text-center">
+            {/* Single line at every width: the font scales with the viewport on small screens. */}
             <span
-              className="block text-xl font-bold leading-tight text-brand-dark sm:text-2xl xl:text-[1.7rem] 2xl:text-4xl"
+              className="block whitespace-nowrap text-[clamp(0.65rem,3.3vw,1.25rem)] font-bold leading-tight text-brand-dark sm:text-2xl xl:text-[1.7rem] 2xl:text-4xl"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
             >
               {common.header.orgTitle[language]}
             </span>
-            <span className="mt-1 block text-base font-extrabold tracking-wide text-brand-navy sm:text-xl 2xl:text-2xl">(VTPC)</span>
+            {/* The "VTPC" lettering is cut from the logo itself so the font and colour match it exactly. */}
+            <span className="mt-1.5 flex justify-center">
+              <img
+                src="/assets/vtpc-wordmark.png"
+                alt="VTPC"
+                className="h-6 w-auto object-contain sm:h-8 2xl:h-10"
+              />
+            </span>
           </span>
-          <img src="/assets/Logo.png" alt="VTPC Karnataka" className="hidden h-14 shrink-0 object-contain sm:block xl:h-16 2xl:h-24" />
+          <img src="/assets/Logo.png" alt="VTPC Karnataka" className="hidden h-10 shrink-0 object-contain sm:block xl:h-12 2xl:h-16" />
         </Link>
 
         {/* Left: first leader. */}

@@ -77,15 +77,15 @@ export const common = {
         kn: "ಚಂದಾದಾರರಾಗಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
       },
     },
-    officeAddress: { en: "Office Address", kn: "ಕಚೇರಿ ವಿಳಾಸ" },
+    officeAddress: { en: "Office Address", kn: "ಕಛೇರಿ ವಿಳಾಸ" },
     websitePages: { en: "Website Pages", kn: "ವೆಬ್‌ಸೈಟ್ ಪುಟಗಳು" },
     websitePolicies: { en: "Website Policies", kn: "ವೆಬ್‌ಸೈಟ್ ನೀತಿಗಳು" },
     downloadGuide: {
       en: "Download Exporters Guide",
       kn: "ರಫ್ತುದಾರರ ಮಾರ್ಗದರ್ಶಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     },
-    visitors: { en: "Visitors", kn: "ಭೇಟಿಗಾರರು" },
-    lastUpdated: { en: "Last updated", kn: "ಕೊನೆಯದಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ" },
+    visitors: { en: "Visitors", kn: "ಸಂದರ್ಶಕರು" },
+    lastUpdated: { en: "Last updated", kn: "ಇತ್ತೀಚಿನ ನವೀಕರಣ" },
     disclaimer: {
       en: "Please note that this page also provides links to the websites / web pages of Govt. Ministries/Departments/Organisations. The content of these websites are owned by the respective organisations and they may be contacted for any further information or suggestion.",
       kn: "ಈ ಪುಟವು ಸರ್ಕಾರಿ ಸಚಿವಾಲಯಗಳು/ಇಲಾಖೆಗಳು/ಸಂಸ್ಥೆಗಳ ವೆಬ್‌ಸೈಟ್‌ಗಳು/ವೆಬ್ ಪುಟಗಳಿಗೆ ಲಿಂಕ್‌ಗಳನ್ನು ಸಹ ಒದಗಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಈ ವೆಬ್‌ಸೈಟ್‌ಗಳ ವಿಷಯವು ಆಯಾ ಸಂಸ್ಥೆಗಳ ಒಡೆತನದಲ್ಲಿದೆ ಮತ್ತು ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ಅಥವಾ ಸಲಹೆಗಾಗಿ ಅವರನ್ನು ಸಂಪರ್ಕಿಸಬಹುದು.",
