@@ -34,7 +34,7 @@ export default function Header() {
           <span className="min-w-0 text-center">
             {/* Single line at every width: the font scales with the viewport on small screens. */}
             <span
-              className="block whitespace-nowrap text-[clamp(0.65rem,3.3vw,1.25rem)] font-bold leading-tight text-brand-dark sm:text-2xl xl:text-[1.7rem] 2xl:text-4xl"
+              className="block whitespace-nowrap text-[clamp(0.65rem,3.3vw,1.25rem)] font-bold leading-tight text-brand-navy sm:text-[1.65rem] xl:text-[1.7rem] min-[1440px]:text-[1.9rem] 2xl:text-[2.3rem]"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
             >
               {common.header.orgTitle[language]}
